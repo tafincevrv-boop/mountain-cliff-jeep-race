@@ -8339,18 +8339,20 @@
       }
 
       function syncVehicleLights(meshObj, on, isDark, isStorm = false) {
-        const beamOpacity = on ? (isStorm ? 0.36 : (isDark ? 0.30 : 0.12)) : 0.0;
-        const haloOpacity = on ? (isDark ? 0.94 : 0.55) : 0.0;
+        // Medium is the reference. Only compensate headlights when Ultra's bloom is actually active.
+        const tameBloom = state.ultraGfx && !!bloomPass;
+        const beamOpacity = on ? (isStorm ? 0.36 : (isDark ? 0.30 : 0.12)) * (tameBloom ? 0.53 : 1) : 0.0;
+        const haloOpacity = on ? (isDark ? 0.94 : 0.55) * (tameBloom ? 0.62 : 1) : 0.0;
 
         if (meshObj.spotLights) {
-          const mainPower = on ? (isDark ? 175 : 85) : 0;
-          const roofPower = on ? (isDark ? 150 : 65) : 0;
+          const mainPower = on ? (isDark ? 175 : 85) * (tameBloom ? 0.82 : 1) : 0;
+          const roofPower = on ? (isDark ? 150 : 65) * (tameBloom ? 0.60 : 1) : 0;
           meshObj.spotLights.forEach((sl, idx) => {
             sl.intensity = idx < 2 ? mainPower : roofPower;
           });
         }
         if (meshObj.frontBounceLight) {
-          meshObj.frontBounceLight.intensity = on ? (isDark ? (meshObj.spotLights ? 18 : 34) : 6) : 0;
+          meshObj.frontBounceLight.intensity = on ? (isDark ? (meshObj.spotLights ? 18 : 34) : 6) * (tameBloom ? 0.72 : 1) : 0;
         }
         if (meshObj.beamMaterials) {
           meshObj.beamMaterials.forEach((bm, idx) => {
@@ -8362,7 +8364,7 @@
             sp.material.opacity = haloOpacity;
           });
         }
-        meshObj.headlightMat.emissiveIntensity = on ? (isDark ? 4.6 : 2.8) : 0.65;
+        meshObj.headlightMat.emissiveIntensity = on ? (isDark ? 4.6 : 2.8) * (tameBloom ? 0.60 : 1) : 0.65;
         if (meshObj.tailHaloSprites) {
           meshObj.tailHaloSprites.forEach((sp) => {
             sp.material.opacity = isDark ? 0.70 : (on ? 0.42 : 0.15);
@@ -8905,6 +8907,9 @@
           setPlayerVehicle(state.vehicleType, false);
           buildWorldForLocation(activeLocId);
           applyWeather(state.weather);
+        } else {
+          // Apply the new headlight profile immediately, including while driving.
+          setLights(state.lightsOn);
         }
 
         if (btnGfx) {
