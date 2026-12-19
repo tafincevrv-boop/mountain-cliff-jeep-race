@@ -1032,7 +1032,7 @@
       <div class="toolbar" id="toolbar">
         <button class="pill-btn" id="btn-location" type="button" title="Сменить локацию / уровень (L)">🏔️ Серпантин</button>
         <button class="pill-btn" id="btn-difficulty" type="button" title="Сложность соперников (Лёгкий / Средний / Сложный)">🟡 Средний</button>
-        <button class="pill-btn" id="btn-vehicle" type="button" title="Сменить машину в свободной поездке (V / 1-6)" hidden>🚙 Джип 4x4</button>
+        <button class="pill-btn" id="btn-vehicle" type="button" title="Сменить машину в свободной поездке (V / 1-8)" hidden>🚙 Джип 4x4</button>
         <button class="pill-btn" id="btn-dir" type="button" title="Сменить направление в свободной поездке (B)" hidden>↪️ Прямой</button>
         <button class="pill-btn" id="btn-weather" type="button" title="Сменить погоду">☀️ День</button>
         <button class="pill-btn active" id="btn-gfx" type="button" title="Качество графики (Простая / Средняя / Ультра)">✨ Ультра</button>
@@ -1102,7 +1102,7 @@
     <div class="controls-hint glass">
       <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — руль ·
       <kbd>Space</kbd> — дрифт · <kbd>Shift</kbd> — нитро ·
-      <kbd>C</kbd> — камера · <kbd>H</kbd> — фары · <kbd>L</kbd> — локация · <kbd>V</kbd>/<kbd>1–6</kbd> — авто · <kbd>B</kbd> — разворот
+      <kbd>C</kbd> — камера · <kbd>H</kbd> — фары · <kbd>L</kbd> — локация · <kbd>V</kbd>/<kbd>1–8</kbd> — транспорт · <kbd>B</kbd> — разворот
     </div>
 
     <div class="dash-gauge glass">
@@ -1193,6 +1193,15 @@
         </div>
       </div>
 
+      <div class="option-group" id="race-grid-group">
+        <span class="option-label">Участники гонки (включая вас)</span>
+        <div class="seg-row" id="race-grid-select">
+          <button class="seg-btn selected" data-grid="4" type="button" aria-pressed="true">4</button>
+          <button class="seg-btn" data-grid="6" type="button" aria-pressed="false">6</button>
+          <button class="seg-btn" data-grid="8" type="button" aria-pressed="false">8</button>
+        </div>
+      </div>
+
       <div class="option-group" id="difficulty-group">
         <span class="option-label">Сложность соперников</span>
         <div class="seg-row" id="difficulty-select">
@@ -1219,6 +1228,8 @@
           <button class="seg-btn" data-vehicle="sportscar" type="button">🏎️ Спорткар</button>
           <button class="seg-btn" data-vehicle="pickup" type="button">🛻 Пикап</button>
           <button class="seg-btn" data-vehicle="rally" type="button">🚗 Раллийный хэтчбек</button>
+          <button class="seg-btn" data-vehicle="enduro" type="button">🏍 Эндуро</button>
+          <button class="seg-btn" data-vehicle="superbike" type="button">🏍 Спортбайк</button>
         </div>
         <div class="spec-hint" id="vehicle-spec-hint">137 км/ч · Внедорожная устойчивость</div>
       </div>
@@ -6903,6 +6914,22 @@
           pitchScale: 0.022, rollScale: 0.051, wheelR: 0.38, hoodCamY: 1.51,
           stats: '149 км/ч · Быстрая реакция и сцепление на снегу',
         },
+        enduro: {
+          name: 'Эндуро', bike: true, leanScale: 0.19, throttlePitch: 1.42,
+          maxFwd: 36.5, nitroFwd: 42, accel: 22.5, nitroAccel: 30,
+          grip: 9.2, turn: 3.05, offRoadDrag: 0.025, steeringResponse: 12.5,
+          surfaceGrip: { desert: 1.28, forest: 1.12, swamp: 1.15, snow: 1.07 },
+          pitchScale: 0.034, rollScale: 0.06, wheelR: 0.42, hoodCamY: 1.95,
+          stats: '131 км/ч · Лёгкий, цепкий на грунте',
+        },
+        superbike: {
+          name: 'Спортбайк', bike: true, leanScale: 0.25, throttlePitch: 1.78,
+          maxFwd: 52.0, nitroFwd: 61, accel: 27.5, nitroAccel: 39,
+          grip: 9.6, turn: 2.85, offRoadDrag: 0.31, steeringResponse: 10.2,
+          surfaceGrip: { desert: 0.86, swamp: 0.82, snow: 0.83 },
+          pitchScale: 0.019, rollScale: 0.04, wheelR: 0.39, hoodCamY: 1.65,
+          stats: '187 км/ч · Быстрее на асфальте, требовательнее на обочине',
+        },
       };
 
       const mainBeamGeoShared = (() => {
@@ -7209,7 +7236,126 @@
         };
       }
 
+      function buildMotorcycle(type, paintHex, isPlayer) {
+        const spec = VEHICLE_SPECS[type], sporty = type === 'superbike';
+        const isSimple = activeGfxQuality === 'simple';
+        const sides = isSimple ? 8 : 16;
+        const root = new THREE.Group(), chassis = new THREE.Group();
+        root.add(chassis);
+        const paintMat = new THREE.MeshStandardMaterial({ color: paintHex, roughness: sporty ? 0.38 : 0.62, metalness: 0.18 });
+        const trim = new THREE.MeshStandardMaterial({ color: 0x22262b, roughness: 0.86 });
+        const metal = new THREE.MeshStandardMaterial({ color: 0x87909b, roughness: 0.49, metalness: 0.64 });
+        const rubber = new THREE.MeshStandardMaterial({ color: 0x141619, roughness: 0.98 });
+        const riderSuit = new THREE.MeshStandardMaterial({ color: sporty ? 0x292739 : 0x353c47, roughness: 0.82 });
+        const helmetMat = new THREE.MeshStandardMaterial({ color: 0xebedf2, roughness: 0.44 });
+        const visor = new THREE.MeshStandardMaterial({ color: 0x1a303e, roughness: 0.32, metalness: 0.26 });
+        const headlightMat = new THREE.MeshStandardMaterial({ color: 0xe9eef4, emissive: 0xffe6bc, emissiveIntensity: 0.65 });
+        const taillightMat = new THREE.MeshStandardMaterial({ color: 0xa92e30, emissive: 0xe91217, emissiveIntensity: 0.60 });
+        function part(geo, mat, x, y, z, parent = chassis) {
+          const m = new THREE.Mesh(geo, mat);
+          m.position.set(x,y,z);
+          m.castShadow = !isSimple;
+          m.receiveShadow = !isSimple;
+          parent.add(m); return m;
+        }
+        const box = (w,h,d,x,y,z,mat) => part(new THREE.BoxGeometry(w,h,d),mat,x,y,z);
+        function shell(x,y,z,sx,sy,sz,mat) {
+          if (isSimple) return box(sx,sy,sz,x,y,z,mat);
+          const m = part(new THREE.SphereGeometry(1, sides, 8), mat, x,y,z);
+          m.scale.set(sx/2,sy/2,sz/2); return m;
+        }
+        function tube(p,q,r,mat) {
+          const from = new THREE.Vector3(...p), to = new THREE.Vector3(...q), dir = to.clone().sub(from);
+          const mid = from.clone().addScaledVector(dir,0.5);
+          const m = part(new THREE.CylinderGeometry(r,r,dir.length(),isSimple ? 5 : 8),mat,mid.x,mid.y,mid.z);
+          m.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),dir.normalize()); return m;
+        }
+        const f = -0.91, rear = 0.85, r = spec.wheelR;
+        const seatY = sporty ? 1.09 : 1.22;
+        const barY = sporty ? 1.27 : 1.45;
+        shell(0,0.72,0.05,0.46,0.54,0.68,metal);
+        shell(0,seatY-0.10,-0.28,sporty ? 0.58 : 0.40,0.40,0.76,paintMat);
+        shell(0,seatY,0.33,0.39,0.13,0.76,trim);
+        shell(0,seatY-0.12,0.65,0.40,0.19,0.64,paintMat);
+        shell(0,sporty ? 0.88 : 1.00,f,0.31,0.08,0.62,paintMat);
+        shell(0,0.88,rear,0.36,0.09,0.52,paintMat);
+        if (sporty) {
+          shell(0,0.92,-0.61,0.64,0.60,0.84,paintMat);
+          shell(0,1.30,-0.65,0.43,0.26,0.31,visor).rotation.x = 0.38;
+        } else {
+          box(0.35,0.33,0.13,0,1.21,-0.66,paintMat);
+          box(0.32,0.14,0.10,0,1.33,-0.60,trim);
+        }
+        const lampY = sporty ? 1.04 : 1.21, lampZ = sporty ? -0.99 : -0.74;
+        box(sporty ? 0.37 : 0.23,0.12,0.055,0,lampY,lampZ,headlightMat);
+        box(0.24,0.08,0.06,0,seatY-0.11,0.96,taillightMat);
+        const riderY = sporty ? 1.39 : 1.56;
+        shell(0,riderY, sporty ? -0.11 : 0.14,0.46,0.61,0.37,riderSuit).rotation.x = sporty ? -0.75 : -0.32;
+        const helmetY = sporty ? 1.70 : 1.91, helmetZ = sporty ? -0.37 : -0.05;
+        shell(0,helmetY,helmetZ,0.35,0.36,0.37,helmetMat);
+        shell(0,helmetY,helmetZ-0.15,0.29,0.15,0.11,visor);
+        tube([-0.40,barY,-0.54],[0.40,barY,-0.54],0.034,trim);
+        for (const sign of [-1,1]) {
+          const x = sign;
+          tube([x*0.15,r,f],[x*0.15,barY-0.09,-0.57],0.039,metal);
+          tube([x*0.12,r,rear],[x*0.17,0.71,0.03],0.041,metal);
+          tube([x*0.17,0.70,0.08],[x*0.13,1.08,-0.35],0.040,metal);
+          tube([x*0.19,riderY+0.12,sporty ? -0.25 : -0.04],[x*0.35,barY,-0.53],0.065,riderSuit);
+          tube([x*0.18,seatY+0.13,0.27],[x*0.25,seatY-0.20,-0.14],0.077,riderSuit);
+          tube([x*0.25,seatY-0.20,-0.14],[x*0.22,0.72,0.27],0.067,riderSuit);
+          box(0.15,0.11,0.27,x*0.23,0.70,0.24,trim);
+        }
+        tube([0.22,0.57,0.35],[0.22,sporty ? 0.66 : 0.85,0.92],0.065,metal);
+        const wheels = [f,rear].map((z,i) => {
+          const front = i === 0;
+          const width = sporty && !front ? 0.21 : 0.14;
+          const steerPivot = new THREE.Group(), spinGroup = new THREE.Group();
+          steerPivot.position.set(0,r,z);
+          let tire;
+          if (!isSimple) {
+            tire = new THREE.TorusGeometry(r-width*0.5,width*0.5,8,24);
+            tire.rotateY(Math.PI/2);
+          } else {
+            tire = new THREE.CylinderGeometry(r,r,width,sides);
+            tire.rotateZ(Math.PI/2);
+          }
+          part(tire,rubber,0,0,0,spinGroup);
+          const hub = new THREE.CylinderGeometry(r*(isSimple ? 0.65 : 0.30),r*(isSimple ? 0.65 : 0.30),width+0.025,sides);
+          hub.rotateZ(Math.PI/2);
+          part(hub,metal,0,0,0,spinGroup);
+          if (!isSimple) for (let k=0;k<6;k++) {
+            const spoke = part(new THREE.BoxGeometry(0.045,r*1.72,0.022),metal,0,0,0,spinGroup);
+            spoke.rotation.x=k*Math.PI/6;
+          }
+          steerPivot.add(spinGroup); chassis.add(steerPivot);
+          return {steerPivot,spinGroup,front};
+        });
+        const head = new THREE.Sprite(new THREE.SpriteMaterial({map:headGlowTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+        head.position.set(0,lampY,lampZ-0.07); head.scale.set(0.78,0.78,1); chassis.add(head);
+        const tail = new THREE.Sprite(new THREE.SpriteMaterial({map:tailGlowTex,transparent:true,opacity:0,depthWrite:false,blending:THREE.AdditiveBlending}));
+        tail.position.set(0,seatY-0.11,1.01); tail.scale.set(0.57,0.57,1); chassis.add(tail);
+        const bm = makeBeamConeMaterial(0xffe9b5);
+        const beam = new THREE.Mesh(mainBeamGeoShared,bm);
+        beam.position.set(0,lampY,lampZ-0.05); beam.rotation.x=-0.045; chassis.add(beam);
+        const spotLights = isPlayer ? [] : null;
+        if (isPlayer) {
+          const spot = new THREE.SpotLight(0xfff1c7,0,125,Math.PI*0.28,0.65,1);
+          spot.position.copy(beam.position); spot.target.position.set(0,-0.4,-32);
+          chassis.add(spot,spot.target); spotLights.push(spot);
+        }
+        const frontBounceLight = new THREE.PointLight(0xffe7b3,0,26,1.5);
+        frontBounceLight.position.set(0,lampY,lampZ-3);
+        chassis.add(frontBounceLight);
+        const nitroFlameMat = new THREE.MeshBasicMaterial({color:0x38bdf8,transparent:true,opacity:0,blending:THREE.AdditiveBlending,depthWrite:false});
+        const flame = new THREE.ConeGeometry(0.09,0.48,8); flame.rotateX(Math.PI/2);
+        const nitroFlames = [part(flame,nitroFlameMat,0.22,sporty ? 0.66 : 0.85,1.15)];
+        nitroFlames[0].castShadow = false;
+        return {type,spec,root,chassis,wheels,paintMat,headlightMat,taillightMat,spotLights,frontBounceLight,
+          beamMaterials:[bm],headHaloSprites:[head],tailHaloSprites:[tail],nitroFlames,nitroFlameMat,isSimple};
+      }
+
       function buildVehicle(type, paintHex, isPlayer = false) {
+        if (VEHICLE_SPECS[type]?.bike) return buildMotorcycle(type, paintHex, isPlayer);
         if (activeGfxQuality === 'simple') {
           return buildSimpleVehicle(type, paintHex, isPlayer);
         }
@@ -8221,7 +8367,7 @@
         update(speedKmh, throttle, slip, minWfDist, nitroActive, isStorm) {
           if (!this.enabled || !this.ctx) return;
           const t = this.ctx.currentTime;
-          const pitchBias = state.vehicleType === 'sportscar' ? 1.35 : (state.vehicleType === 'sedan' ? 1.15 : 1.0);
+          const pitchBias = VEHICLE_SPECS[state.vehicleType]?.throttlePitch ?? (state.vehicleType === 'sportscar' ? 1.35 : (state.vehicleType === 'sedan' ? 1.15 : 1.0));
           const rpmNorm = ((speedKmh % 34) / 34) * 0.6 + (speedKmh / 160) * 0.4;
           const baseFreq = (44 + rpmNorm * 82 + (nitroActive ? 22 : 0) + (throttle > 0 ? 10 : 0)) * pitchBias;
           this.engOsc1.frequency.setTargetAtTime(baseFreq, t, 0.05);
@@ -8245,7 +8391,14 @@
       const TOTAL_LAPS = 2;
       const CAM_MODES = ['Позади', 'Капот', 'Панорама'];
       const WEATHER_ORDER = ['day', 'sunset', 'mist', 'night', 'storm'];
-      const ALL_VEHICLE_TYPES = ['jeep', 'sedan', 'crossover', 'sportscar', 'pickup', 'rally'];
+      const CAR_TYPES = ['jeep', 'sedan', 'crossover', 'sportscar', 'pickup', 'rally'];
+      const BIKE_TYPES = ['enduro', 'superbike'];
+      const ALL_VEHICLE_TYPES = [...CAR_TYPES, ...BIKE_TYPES];
+      function vehicleRivalChoices(type) {
+        return BIKE_TYPES.includes(type)
+          ? [...BIKE_TYPES.filter((t) => t !== type), type]
+          : CAR_TYPES.filter((t) => t !== type);
+      }
       const GFX_ORDER = ['ultra', 'medium', 'simple'];
       const GFX_LABELS = {
         simple: '📦 Простая',
@@ -8304,6 +8457,7 @@
       const state = {
         phase: 'menu', // menu | countdown | racing | finished
         mode: 'race',  // race | cruise
+        gridSize: 4, // total starters, including the player
         difficulty: 'medium', // 'easy' | 'medium' | 'hard'
         direction: 1,  // 1 = forward (cliff on right), -1 = reverse (cliff on left)
         weather: 'day',
@@ -8334,6 +8488,8 @@
         sportscar: '🏎️ Спорткар',
         pickup: '🛻 Пикап',
         rally: '🚗 Раллийный хэтчбек',
+        enduro: '🏍 Эндуро',
+        superbike: '🏍 Спортбайк',
       };
 
       function showInfoToast(text, duration = 1.9) {
@@ -8372,10 +8528,18 @@
         { name: 'Рубин', color: '#c93832', speedRatio: 0.95, lane: 2.3, startS: 12 },
         { name: 'Бирюза', color: '#1b7a8c', speedRatio: 0.90, lane: -2.4, startS: 22 },
         { name: 'Сталь', color: '#58677a', speedRatio: 0.85, lane: 2.2, startS: 32 },
+        { name: 'Янтарь', color: '#e49828', speedRatio: 0.91, lane: -2.35, startS: 42 },
+        { name: 'Индиго', color: '#8671d6', speedRatio: 0.87, lane: 2.25, startS: 52 },
+        { name: 'Лайм', color: '#7fa92a', speedRatio: 0.83, lane: -2.3, startS: 62 },
+        { name: 'Роза', color: '#e377a2', speedRatio: 0.79, lane: 2.35, startS: 72 },
       ];
-      const initialRivalTypes = ALL_VEHICLE_TYPES.filter((t) => t !== state.vehicleType);
-      const rivals = rivalSpecs.map((spec, idx) => {
-        const vType = initialRivalTypes[idx % initialRivalTypes.length];
+      const rivalPool = [];
+      const rivals = [];
+      function rivalSpeedRatio(diff, idx) {
+        return diff.speedRatios[idx] ?? (rivalSpecs[idx].speedRatio + diff.speedRatios[0] - rivalSpecs[0].speedRatio);
+      }
+
+      function makeRival(spec, idx, vType) {
         const mesh = buildVehicle(vType, spec.color, false);
         scene.add(mesh.root);
         const diff = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.medium;
@@ -8383,8 +8547,8 @@
           ...spec,
           idx,
           vehicleType: vType,
-          speedRatio: diff.speedRatios[idx] ?? spec.speedRatio,
-          baseSpeed: VEHICLE_SPECS[state.vehicleType].maxFwd * (diff.speedRatios[idx] ?? spec.speedRatio),
+          speedRatio: rivalSpeedRatio(diff, idx),
+          baseSpeed: VEHICLE_SPECS[state.vehicleType].maxFwd * rivalSpeedRatio(diff, idx),
           nitroTimer: 0,
           mesh,
           s: spec.startS,
@@ -8398,13 +8562,39 @@
           finished: false,
           finishTime: 0,
         };
-      });
+      }
+
+      function reconcileRaceGrid() {
+        const count = state.mode === 'race' ? state.gridSize - 1 : 0;
+        while (rivals.length > count) scene.remove(rivals.pop().mesh.root);
+        const types = vehicleRivalChoices(state.vehicleType);
+        for (let idx = rivals.length; idx < count; idx++) {
+          const type = types[idx % types.length];
+          let rival = rivalPool[idx];
+          if (!rival || rival.vehicleType !== type) {
+            rival = makeRival(rivalSpecs[idx], idx, type);
+            rivalPool[idx] = rival;
+          } else {
+            scene.add(rival.mesh.root);
+          }
+          rivals.push(rival);
+        }
+        syncRivalDifficulty();
+        const group = document.getElementById('race-grid-group');
+        group.hidden = state.mode !== 'race';
+        document.querySelectorAll('#race-grid-select .seg-btn').forEach((b) => {
+          const selected = Number(b.dataset.grid) === state.gridSize;
+          b.classList.toggle('selected', selected);
+          b.setAttribute('aria-pressed', String(selected));
+        });
+      }
+      reconcileRaceGrid();
 
       function syncRivalDifficulty() {
         const diff = DIFFICULTY_PRESETS[state.difficulty] || DIFFICULTY_PRESETS.medium;
         const playerMax = VEHICLE_SPECS[state.vehicleType].maxFwd;
         rivals.forEach((r, idx) => {
-          r.speedRatio = diff.speedRatios[idx] ?? 0.9;
+          r.speedRatio = rivalSpeedRatio(diff, idx);
           r.baseSpeed = playerMax * r.speedRatio;
         });
       }
@@ -8426,8 +8616,8 @@
         const maxAllowed = player.nitroActive ? spec.nitroFwd : spec.maxFwd;
         if (player.speed > maxAllowed) player.speed = maxAllowed;
 
-        // Keep three distinct rivals selected from the alternatives, paced to your class.
-        const otherTypes = ALL_VEHICLE_TYPES.filter((t) => t !== type);
+        // Select opponents from the same vehicle class, paced to your class.
+        const otherTypes = vehicleRivalChoices(type);
         rivals.forEach((r, idx) => {
           const nextType = otherTypes[idx % otherTypes.length];
           const wasVisible = r.mesh.root.visible;
@@ -8658,6 +8848,8 @@
       }
 
       function resetRace(startImmediately = false) {
+        reconcileRaceGrid();
+        setLights(state.lightsOn);
         player.mesh.paintMat.color.set(state.playerColor);
         player.speed = 0;
         player.latVel = 0;
@@ -8767,6 +8959,8 @@
             if (e.code === 'Digit4') setPlayerVehicle('sportscar', true);
             if (e.code === 'Digit5') setPlayerVehicle('pickup', true);
             if (e.code === 'Digit6') setPlayerVehicle('rally', true);
+            if (e.code === 'Digit7') setPlayerVehicle('enduro', true);
+            if (e.code === 'Digit8') setPlayerVehicle('superbike', true);
             if (e.code === 'KeyB') setDirection(-state.direction, true);
           }
           if (e.code === 'Enter' && state.phase === 'menu') {
@@ -9008,6 +9202,17 @@
           document.querySelectorAll('#mode-select .seg-btn').forEach((x) => x.classList.toggle('selected', x === b));
         });
       });
+      document.getElementById('mode-select').addEventListener('click', (e) => {
+        if (e.target.closest('[data-mode]')) resetRace(false);
+      });
+      document.querySelectorAll('#race-grid-select .seg-btn').forEach((b) => {
+        b.addEventListener('click', () => {
+          const count = Number(b.dataset.grid);
+          if (state.phase !== 'menu' || state.mode !== 'race' || ![4, 6, 8].includes(count)) return;
+          state.gridSize = count;
+          resetRace(false);
+        });
+      });
       document.querySelectorAll('#direction-select .seg-btn').forEach((b) => {
         b.addEventListener('click', () => setDirection(Number(b.dataset.dir), false));
       });
@@ -9179,7 +9384,7 @@
         const vSpec = player.mesh.spec || VEHICLE_SPECS.jeep;
         const isStorm = state.weather === 'storm';
         const maxFwd = useNitro ? vSpec.nitroFwd : vSpec.maxFwd;
-        const maxRev = -12.5;
+        const maxRev = vSpec.bike ? -2.0 : -12.5;
         const accel = useNitro ? vSpec.nitroAccel : vSpec.accel;
         const brakeDecel = isStorm ? 23.0 : 28.0;
 
@@ -9209,7 +9414,7 @@
 
         const speedSign = player.speed >= -0.2 ? 1 : -1;
         const turnScale = Math.min(1, Math.abs(player.speed) / 6.5);
-        const driftMult = keys.drift ? 1.38 : 1.0;
+        const driftMult = keys.drift ? (vSpec.bike ? 1.12 : 1.38) : 1.0;
         const yawRate = player.steerAngle * vSpec.turn * turnScale * speedSign * driftMult;
         player.yaw += yawRate * dt;
 
@@ -9346,7 +9551,10 @@
         // Visual Chassis Suspension & Wheels (aligned to actual travel direction)
         const alignPost = fx * post.tan.x + fz * post.tan.z;
         const targetPitch = -throttle * vSpec.pitchScale + post.tan.y * alignPost * 0.95;
-        const targetRoll = -yawRate * vSpec.rollScale - post.bank * (alignPost >= 0 ? 1 : -1);
+        const roadBank = -post.bank * (alignPost >= 0 ? 1 : -1);
+        const targetRoll = vSpec.bike
+          ? roadBank + THREE.MathUtils.clamp(yawRate * Math.abs(player.speed) * vSpec.leanScale * 0.16, -0.59, 0.59)
+          : -yawRate * vSpec.rollScale + roadBank;
         player.pitch += (targetPitch - player.pitch) * Math.min(1, dt * 9);
         player.roll += (targetRoll - player.roll) * Math.min(1, dt * 9);
         player.heave = Math.sin(post.s * 2.2) * (0.015 + offRoad * 0.035);
@@ -9372,13 +9580,13 @@
         }
 
         for (const w of player.mesh.wheels) {
-          if (w.front) w.steerPivot.rotation.y = player.steerAngle * 1.15;
+          if (w.front) w.steerPivot.rotation.y = player.steerAngle * (vSpec.bike ? 0.58 : 1.15);
           w.spinGroup.rotation.x = player.wheelSpin;
         }
 
         // Kick up dust/gravel or rain water spray behind rear tires
         if (Math.abs(player.speed) > 9 && (isStorm || offRoad || keys.drift || useNitro || Math.random() < 0.35)) {
-          for (const sx of [-0.9, 0.9]) {
+          for (const sx of vSpec.bike ? [0] : [-0.9, 0.9]) {
             const pDust = new THREE.Vector3(
               player.pos.x + rx * sx - fx * 1.6,
               player.pos.y + 0.28,
@@ -9436,7 +9644,15 @@
 
           r.mesh.root.position.copy(r.pos);
           r.mesh.root.rotation.set(0, r.yaw, 0);
-          r.mesh.chassis.rotation.set(nextSt.tan.y * dir * 0.85, 0, -nextSt.bank * dir);
+          let rivalLean = 0;
+          if (r.mesh.spec.bike) {
+            const ahead = sampleTrackAtS(r.s + dir * 5);
+            const now = Math.atan2(-nextSt.tan.x * dir, -nextSt.tan.z * dir);
+            const next = Math.atan2(-ahead.tan.x * dir, -ahead.tan.z * dir);
+            const delta = Math.atan2(Math.sin(next - now), Math.cos(next - now));
+            rivalLean = THREE.MathUtils.clamp(delta * r.speed * r.speed * 0.007, -0.5, 0.5);
+          }
+          r.mesh.chassis.rotation.set(nextSt.tan.y * dir * 0.85, 0, -nextSt.bank * dir + rivalLean);
           if (r.mesh.nitroFlameMat) {
             r.mesh.nitroFlameMat.opacity = aiNitroActive ? 0.78 : 0;
           }
@@ -9933,10 +10149,15 @@
             gfxQuality: state.gfxQuality,
             ultraGfx: state.ultraGfx,
             isSimpleVehicle: !!player.mesh.isSimple,
+            isMotorcycle: !!player.mesh.spec.bike,
+            vehicleWheelCount: player.mesh.wheels.length,
+            vehicleLean: player.roll,
             mobileCtrlMode: state.mobileCtrlMode,
             autoGas: state.autoGas,
             hasBloom: !!composer,
             hasEnvIBL: !!scene.environment,
+            gridSize: state.gridSize,
+            rivalCount: rivals.length,
             rivalTypes: rivals.map((r) => r.vehicleType),
             trackLength: Math.round(totalTrackLen),
             playerPos: player.pos.toArray(),
