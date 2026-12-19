@@ -7050,12 +7050,14 @@
       }
 
       function addWheelWells(chassis, wheelX, wheelZF, wheelZR, wR, wellMat) {
-        const wellGeo = new THREE.CylinderGeometry(wR * 1.18, wR * 1.18, 0.42, 18, 1, false, 0, Math.PI);
+        // Open half-cylinder above the axle. Its axis stays on X; a second
+        // rotation would turn the arch sideways and cross the front of the tire.
+        const radius = wR * 1.23;
+        const wellGeo = new THREE.CylinderGeometry(radius, radius, 0.36, 18, 1, true, 0, Math.PI);
         wellGeo.rotateZ(Math.PI / 2);
-        wellGeo.rotateX(-Math.PI / 2);
         for (const [wx, wz] of [[-wheelX * 0.90, wheelZF], [wheelX * 0.90, wheelZF], [-wheelX * 0.90, wheelZR], [wheelX * 0.90, wheelZR]]) {
           const well = new THREE.Mesh(wellGeo, wellMat);
-          well.position.set(wx, wR * 0.98, wz);
+          well.position.set(wx, wR, wz);
           chassis.add(well);
         }
       }
