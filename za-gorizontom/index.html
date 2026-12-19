@@ -59,6 +59,9 @@
       height: 100%;
     }
 
+    #stage canvas.orbit-ready { cursor: grab; }
+    #stage canvas.orbit-dragging { cursor: grabbing; }
+
     .glass {
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
@@ -1025,7 +1028,7 @@
 
     <div class="hud-right-col">
       <div class="mobile-quick-btns">
-        <button class="mobile-icon-btn" id="btn-mobile-cam" type="button" title="Сменить камеру">🎥</button>
+        <button class="mobile-icon-btn" id="btn-mobile-cam" type="button" title="Сменить камеру" aria-label="Сменить камеру">🎥</button>
         <button class="mobile-icon-btn" id="btn-mobile-drawer" type="button" title="Настройки, трассы и управление">⚙️</button>
       </div>
 
@@ -1102,7 +1105,7 @@
     <div class="controls-hint glass">
       <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — руль ·
       <kbd>Space</kbd> — дрифт · <kbd>Shift</kbd> — нитро ·
-      <kbd>C</kbd> — камера · <kbd>H</kbd> — фары · <kbd>L</kbd> — локация · <kbd>V</kbd>/<kbd>1–8</kbd> — транспорт · <kbd>B</kbd> — разворот
+      Мышь по сцене — обзор · <kbd>C</kbd> — камера · <kbd>H</kbd> — фары · <kbd>L</kbd> — локация · <kbd>V</kbd>/<kbd>1–8</kbd> — транспорт · <kbd>B</kbd> — разворот
     </div>
 
     <div class="dash-gauge glass">
@@ -8848,6 +8851,7 @@
       }
 
       function resetRace(startImmediately = false) {
+        resetOrbit();
         reconcileRaceGrid();
         setLights(state.lightsOn);
         player.mesh.paintMat.color.set(state.playerColor);
@@ -8985,6 +8989,77 @@
       const toolbarEl = document.getElementById('toolbar');
       const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
       const btnMobileCam = document.getElementById('btn-mobile-cam');
+      const orbitCanvas = renderer.domElement;
+      const orbit = {active:false, pointer:null, prevX:0, prevY:0, startX:0, startY:0, azimuth:0, elevation:0.26};
+
+      function syncCameraButtons() {
+        const label = orbit.active ? 'Вернуть камеру за машину' : 'Сменить камеру';
+        btnCam.textContent = orbit.active ? '↺ За машиной' : `🎥 ${CAM_MODES[state.camMode]}`;
+        btnCam.title = `${label} (C)`;
+        if (btnMobileCam) {
+          btnMobileCam.textContent = orbit.active ? '↺' : '🎥';
+          btnMobileCam.title = label;
+          btnMobileCam.setAttribute('aria-label', label);
+        }
+      }
+
+      function stopOrbitPointer(e) {
+        if (orbit.pointer === null || (e && e.pointerId !== orbit.pointer)) return;
+        const id = orbit.pointer;
+        orbit.pointer = null;
+        orbitCanvas.classList.remove('orbit-dragging');
+        if (orbitCanvas.hasPointerCapture(id)) orbitCanvas.releasePointerCapture(id);
+      }
+
+      function resetOrbit() {
+        stopOrbitPointer();
+        if (!orbit.active) return false;
+        orbit.active = false;
+        orbit.azimuth = 0;
+        orbit.elevation = 0.26;
+        state.camMode = 0;
+        syncCameraButtons();
+        return true;
+      }
+
+      function startOrbitPointer(e) {
+        if (state.phase !== 'racing' || player.falling || orbit.pointer !== null) return;
+        if (e.pointerType === 'mouse' && e.button !== 0) return;
+        // Only the canvas receives these listeners. Steering, pedals and menus occupy separate layers.
+        orbit.pointer = e.pointerId;
+        orbit.startX = orbit.prevX = e.clientX;
+        orbit.startY = orbit.prevY = e.clientY;
+        try { orbitCanvas.setPointerCapture(e.pointerId); } catch { stopOrbitPointer(); return; }
+        e.preventDefault();
+      }
+
+      function moveOrbitPointer(e) {
+        if (e.pointerId !== orbit.pointer) return;
+        if (state.phase !== 'racing' || player.falling || (e.pointerType === 'mouse' && !(e.buttons & 1))) {
+          stopOrbitPointer(e);
+          return;
+        }
+        if (!orbit.active) {
+          if (Math.hypot(e.clientX-orbit.startX, e.clientY-orbit.startY) < 7) return;
+          orbit.active = true;
+          orbit.azimuth = 0;
+          orbit.elevation = 0.26;
+          orbitCanvas.classList.add('orbit-dragging');
+          syncCameraButtons();
+        }
+        const sensitivity = e.pointerType === 'mouse' ? 0.009 : 0.012;
+        const nextAngle = orbit.azimuth - (e.clientX-orbit.prevX) * sensitivity;
+        orbit.azimuth = Math.atan2(Math.sin(nextAngle),Math.cos(nextAngle));
+        orbit.elevation = THREE.MathUtils.clamp(orbit.elevation + (e.clientY-orbit.prevY) * sensitivity * 0.60, 0.15, 0.87);
+        orbit.prevX = e.clientX; orbit.prevY = e.clientY;
+        e.preventDefault();
+      }
+
+      orbitCanvas.addEventListener('pointerdown', startOrbitPointer);
+      orbitCanvas.addEventListener('pointermove', moveOrbitPointer);
+      orbitCanvas.addEventListener('pointerup', stopOrbitPointer);
+      orbitCanvas.addEventListener('pointercancel', stopOrbitPointer);
+      orbitCanvas.addEventListener('lostpointercapture', stopOrbitPointer);
       const btnCtrlMode = document.getElementById('btn-ctrl-mode');
       const btnAutoGas = document.getElementById('btn-autogas');
       const steerPadEl = document.getElementById('steer-pad');
@@ -9234,8 +9309,9 @@
       });
 
       function cycleCam() {
+        if (resetOrbit()) return;
         state.camMode = (state.camMode + 1) % CAM_MODES.length;
-        btnCam.textContent = `🎥 ${CAM_MODES[state.camMode]}`;
+        syncCameraButtons();
       }
 
       btnStart.addEventListener('click', () => {
@@ -9700,6 +9776,7 @@
       let camInitialized = false;
 
       function updateCamera(dt, elapsed) {
+        orbitCanvas.classList.toggle('orbit-ready', state.phase === 'racing' && !player.falling);
         if (state.phase === 'menu') {
           // Hero framing from open cliff side sweeping smoothly toward side-front along active travel direction
           const sweep = (Math.sin(elapsed * 0.24 - Math.PI * 0.35) + 1) * 0.5;
@@ -9738,6 +9815,15 @@
           desiredPos = new THREE.Vector3(player.pos.x - fx * 9 + rx * 5, player.pos.y + 6.5, player.pos.z - fz * 9 + rz * 5);
           desiredTarget = player.pos.clone();
           targetFov = 66;
+        } else if (orbit.active) {
+          const pivotY = player.pos.y + (player.mesh.spec?.bike ? 1.48 : 1.35);
+          const radius = 8.6;
+          const horizontalRadius = radius * Math.cos(orbit.elevation);
+          const angle = player.yaw + orbit.azimuth;
+          desiredPos = new THREE.Vector3(player.pos.x + Math.sin(angle) * horizontalRadius,
+            pivotY + Math.sin(orbit.elevation) * radius, player.pos.z + Math.cos(angle) * horizontalRadius);
+          desiredTarget = new THREE.Vector3(player.pos.x, pivotY, player.pos.z);
+          targetFov = 61;
         } else if (state.camMode === 1) {
           // Hood / Bumper Cliff Adrenaline Cam (adapts height to chosen vehicle)
           const hoodY = player.mesh.spec ? player.mesh.spec.hoodCamY : 1.92;
@@ -9769,7 +9855,7 @@
           camPosSmooth.copy(desiredPos);
           camTargetSmooth.copy(desiredTarget);
           camInitialized = true;
-        } else if (state.camMode === 1 && !player.falling) {
+        } else if (!orbit.active && state.camMode === 1 && !player.falling) {
           camPosSmooth.copy(desiredPos);
           camTargetSmooth.lerp(desiredTarget, Math.min(1, dt * 16));
         } else {
@@ -10152,6 +10238,9 @@
             isMotorcycle: !!player.mesh.spec.bike,
             vehicleWheelCount: player.mesh.wheels.length,
             vehicleLean: player.roll,
+            orbitCamera: orbit.active,
+            cameraAzimuth: orbit.azimuth,
+            cameraElevation: orbit.elevation,
             mobileCtrlMode: state.mobileCtrlMode,
             autoGas: state.autoGas,
             hasBloom: !!composer,
@@ -10204,6 +10293,12 @@
         window.removeEventListener('keydown', onKeyDown);
         window.removeEventListener('keyup', onKeyUp);
         window.removeEventListener('deviceorientation', onDeviceOrientation);
+        stopOrbitPointer();
+        orbitCanvas.removeEventListener('pointerdown', startOrbitPointer);
+        orbitCanvas.removeEventListener('pointermove', moveOrbitPointer);
+        orbitCanvas.removeEventListener('pointerup', stopOrbitPointer);
+        orbitCanvas.removeEventListener('pointercancel', stopOrbitPointer);
+        orbitCanvas.removeEventListener('lostpointercapture', stopOrbitPointer);
         sound.setEnabled(false);
         if (currentEnvRT) currentEnvRT.dispose();
         if (pmremGenerator && typeof pmremGenerator.dispose === 'function') pmremGenerator.dispose();
