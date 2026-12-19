@@ -3079,18 +3079,13 @@
             ctx.fillStyle = `rgb(${v + 10},${v + 4},${v - 2})`;
             ctx.fillRect(x, y, 2, 2);
           }
-          ctx.save();
-          ctx.beginPath();
-          ctx.rect(0, 0, 102, 1024);
-          ctx.rect(922, 0, 102, 1024);
-          ctx.clip();
-          const sL = ctx.createLinearGradient(0, 0, 102, 0);
+          const sL = ctx.createLinearGradient(0, 0, 165, 0);
           sL.addColorStop(0, 'rgba(206, 146, 86, 0.98)'); sL.addColorStop(1, 'rgba(78, 72, 66, 0)');
-          ctx.fillStyle = sL; ctx.fillRect(0, 0, 102, 1024);
-          const sR = ctx.createLinearGradient(1024, 0, 922, 0);
+          ctx.fillStyle = sL; ctx.fillRect(0, 0, 165, 1024);
+          const sR = ctx.createLinearGradient(1024, 0, 859, 0);
           sR.addColorStop(0, 'rgba(206, 146, 86, 0.98)'); sR.addColorStop(1, 'rgba(78, 72, 66, 0)');
-          ctx.fillStyle = sR; ctx.fillRect(922, 0, 102, 1024);
-          // Windblown sand stays outside the white edge markings
+          ctx.fillStyle = sR; ctx.fillRect(859, 0, 165, 1024);
+          // Blown sand tongues sweeping partially across the highway
           for (let d = 0; d < 12; d++) {
             const dy = rng() * 1024;
             const g = ctx.createRadialGradient(rng() < 0.5 ? 180 : 844, dy, 12, rng() < 0.5 ? 250 : 774, dy, 220);
@@ -3099,7 +3094,6 @@
             ctx.fillStyle = g;
             ctx.fillRect(0, dy - 120, 1024, 240);
           }
-          ctx.restore();
           ctx.fillStyle = 'rgba(245, 184, 58, 0.85)';
           for (let y = 32; y < 1024; y += 256) ctx.fillRect(498, y, 22, 150);
           ctx.fillStyle = 'rgba(245, 240, 230, 0.72)';
@@ -4066,10 +4060,12 @@
 
       function clampMassifVertexForRoad(x, y, z) {
         const cl = getClosestRoadXZ(x, z);
-        if (cl.distXZ >= 42.0) return y;
+        const low = activeLocId === 'desert' ? 33 : 22;
+        const high = activeLocId === 'desert' ? 53 : 42;
+        if (cl.distXZ >= high) return y;
         const safeY = cl.roadY - 6.0;
-        if (cl.distXZ <= 22.0) return Math.min(y, safeY);
-        const blend = smoothstep(22.0, 42.0, cl.distXZ);
+        if (cl.distXZ <= low) return Math.min(y, safeY);
+        const blend = smoothstep(low, high, cl.distXZ);
         return Math.min(y, safeY + (y - safeY) * blend);
       }
 
@@ -5333,9 +5329,19 @@
             const rad = 460 + rngD() * 190;
             const h = 55 + rngD() * 95;
             const rTop = 18 + rngD() * 28;
-            const butte = new THREE.Mesh(new THREE.CylinderGeometry(rTop, rTop * 1.65, h, 9), redRockMat);
-            butte.position.set(rad * Math.cos(ang), h * 0.5 + 8, -rad * Math.sin(ang));
-            butte.rotation.y = rngD() * Math.PI;
+            const rotation = rngD() * Math.PI;
+            const bottomRadius = rTop * 1.65;
+            const cos = Math.cos(ang), sin = Math.sin(ang);
+            let safeRad = rad;
+            // Keep the full footprint of each mesa outside the asphalt and its shoulders.
+            while (safeRad <= 1040 && getClosestRoadXZ(safeRad * cos, -safeRad * sin).distXZ < ROAD_EDGE + bottomRadius + 5.0) {
+              safeRad += 9;
+            }
+            if (safeRad > 1040) continue;
+            const butte = new THREE.Mesh(new THREE.CylinderGeometry(rTop, bottomRadius, h, 9), redRockMat);
+            const bx = safeRad * cos, bz = -safeRad * sin;
+            butte.position.set(bx, h * 0.5 + evalValleyHeight(bx, bz) - 2, bz);
+            butte.rotation.y = rotation;
             butte.castShadow = true;
             worldGroup.add(butte);
           }
@@ -5665,6 +5671,53 @@
               if (!simpleCity && (row + col * 2) % 4 === 1) {
                 const roof = new THREE.Mesh(new THREE.BoxGeometry(bw * 0.71, 3.8, bd * 0.74), quayMat);
                 roof.position.set(bx, baseY + bh + 1.9, bz);
+                worldGroup.add(roof);
+              }
+            }
+          }
+          // Foreground waterfront blocks visible from the start in both travel directions.
+          // The raised foundations meet the water at their walls, never at tower bases.
+          for (const u of [0.085, 0.915]) {
+            const sp = trackSamples[Math.floor(u * TRACK_N)];
+            const nx = sp.right.x, nz = sp.right.z;
+            const tx = sp.horizTan.x, tz = sp.horizTan.z;
+            const angle = Math.atan2(tx, tz);
+            const platformWidth = 42, platformLength = 70;
+            const radius = Math.hypot(platformWidth, platformLength) * 0.5;
+            let block = null;
+            for (const offset of [55, 62, 70, 80]) {
+              const x = sp.pos.x + nx * offset;
+              const z = sp.pos.z + nz * offset;
+              if (getClosestRoadXZ(x, z).distXZ > radius + ROAD_EDGE + 2.5) {
+                block = { x, z };
+                break;
+              }
+            }
+            if (!block) continue;
+            const quayTop = new THREE.Mesh(new THREE.BoxGeometry(platformWidth, 13, platformLength), quayMat);
+            quayTop.position.set(block.x, 3.5, block.z);
+            quayTop.rotation.y = angle;
+            quayTop.receiveShadow = true;
+            worldGroup.add(quayTop);
+            const path = new THREE.Mesh(new THREE.BoxGeometry(platformWidth, 0.45, platformLength), pavingMat);
+            path.position.set(block.x, 10.225, block.z);
+            path.rotation.y = angle;
+            path.receiveShadow = true;
+            worldGroup.add(path);
+            for (let n = 0; n < 3; n++) {
+              const along = (n - 1) * 22;
+              const lateral = n === 1 ? 4 : -3;
+              const x = block.x + tx * along + nx * lateral;
+              const z = block.z + tz * along + nz * lateral;
+              const h = [49, 80, 57][n];
+              const tower = new THREE.Mesh(new THREE.BoxGeometry(n === 1 ? 18 : 15, h, 16), facades[n]);
+              tower.position.set(x, 10.45 + h * 0.5, z);
+              tower.rotation.y = angle;
+              worldGroup.add(tower);
+              if (!simpleCity && n === 1) {
+                const roof = new THREE.Mesh(new THREE.BoxGeometry(12, 4, 11), quayMat);
+                roof.position.set(x, 10.45 + h + 2, z);
+                roof.rotation.y = angle;
                 worldGroup.add(roof);
               }
             }
@@ -6496,6 +6549,16 @@
         }
 
         // Instanced Biome Boulders with PBR normal map
+        if (locId === 'desert') {
+          for (let i = rockData.length - 1; i >= 0; i--) {
+            const r = rockData[i];
+            // Dodecahedron vertices are randomized up to 1.16 times the base radius.
+            const radiusXZ = 1.16 * Math.max(r.sx, r.sz);
+            if (getClosestRoadXZ(r.x, r.z).distXZ < ROAD_EDGE + radiusXZ + 0.75) {
+              rockData.splice(i, 1);
+            }
+          }
+        }
         if (rockData.length) {
           const rockGeo = new THREE.DodecahedronGeometry(1.0, 2);
           const pos = rockGeo.attributes.position;
