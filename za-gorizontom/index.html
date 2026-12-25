@@ -414,6 +414,24 @@
       display: flex;
     }
 
+    #start-tip {
+      margin: 0 8px;
+      padding: 6px 10px;
+      border-radius: 10px;
+      color: #fff;
+      background: #071222bf;
+      font-size: 12px;
+      line-height: 1.4;
+      text-align: center;
+      pointer-events: none;
+      animation: fade-tip 3s forwards;
+    }
+
+    @keyframes fade-tip {
+      0%, 85% { opacity: 1; }
+      100% { opacity: 0; }
+    }
+
     .touch-steer-zone {
       pointer-events: auto;
       display: flex;
@@ -672,6 +690,11 @@
       cursor: pointer;
     }
 
+    #quick-music { position:relative; font-size:21px; }
+    #quick-music[aria-pressed=false]::after {
+      content:""; position:absolute; width:24px; height:2px; background:white;
+      transform:rotate(-45deg); box-shadow:0 1px 2px #071222;
+    }
     .mobile-icon-btn.active {
       background: rgba(245, 158, 11, 0.78);
       border-color: #fde68a;
@@ -985,6 +1008,145 @@
       .seg-btn { min-width: 78px; padding: 7px 8px; font-size: 11.5px; }
       .center-alerts { top: 56px; }
     }
+      /* Scenic start screen: compact on the road, detailed only on demand. */
+    #start-modal {align-items:stretch;justify-content:center;padding:clamp(12px,4vh,30px) max(16px,env(safe-area-inset-right)) max(12px,env(safe-area-inset-bottom)) max(16px,env(safe-area-inset-left));background:linear-gradient(180deg,#07101c9c 0%,transparent 42%,#07101cc9 100%);color:#fff;}
+    #start-modal .launcher {width:min(720px,100%);display:flex;flex-direction:column;justify-content:space-between;align-items:flex-start;gap:12px;min-height:0;}
+    #start-modal .launcher-head {text-shadow:0 2px 12px #020617;color:#fff;}
+    #start-modal #menu-title {font-size:clamp(24px,5.6vh,46px);line-height:1.04;margin:2px 0 0;letter-spacing:-.025em;}
+    .launcher-kicker {font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:#facc75;font-weight:800;}
+    .launcher-dock {width:100%;display:grid;grid-template-columns:repeat(4,minmax(0,1fr)) minmax(100px,1.14fr);gap:8px;align-items:stretch;}
+    .launcher-tile {min-width:0;min-height:62px;padding:8px 9px;border-radius:13px;border:1px solid #ffffff3d;background:#101b2cda;color:#fff;text-align:left;display:grid;grid-template-columns:32px minmax(0,1fr);align-content:center;align-items:center;gap:1px 5px;cursor:pointer;font:inherit;}
+    .launcher-tile:hover,.launcher-tile:focus-visible {border-color:#facc75;background:#1f2c42;}
+    .launcher-icon {grid-row:span 2;font-size:21px;text-align:center;line-height:1;}
+    .launcher-label {font-size:10px;font-weight:700;color:#c1d3eb;text-transform:uppercase;letter-spacing:.06em;}
+    .launcher-value {font-size:clamp(10px,1.7vw,13px);line-height:1.12;font-weight:800;overflow-wrap:anywhere;}
+    #start-modal .launcher-dock #btn-start {margin:0;width:100%;min-height:62px;font-size:clamp(14px,2.4vw,20px);padding:8px 10px;border-radius:13px;}
+    .launcher-sheet {width:min(740px,calc(100% - 24px));max-width:none;max-height:calc(100dvh - 24px);margin:auto;padding:0;border:1px solid #b5c8e750;border-radius:18px;background:#102033d9;color:#f5f8ff;box-shadow:0 16px 70px #020617b0;overflow:auto;overscroll-behavior:contain;color-scheme:dark;font:inherit;}
+    .launcher-sheet::backdrop {background:#08142380;}
+    .launcher-sheet-body {padding:clamp(10px,2.3vw,20px);}
+    .launcher-sheet-head {display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:8px;}
+    .launcher-sheet-head h2 {margin:0;font-size:clamp(17px,3vw,23px);}
+    .launcher-close {cursor:pointer;padding:7px 12px;border:1px solid #b5c8e750;border-radius:9px;color:#fff;background:#ffffff13;font-weight:700;min-height:34px;}
+    .launcher-sheet .option-group {margin:8px 0;}
+    .launcher-sheet .option-label,.launcher-sheet .spec-hint {color:#eddbb4;}
+    .launcher-sheet #location-select {grid-template-columns:repeat(5,minmax(0,1fr));gap:7px;}
+    .launcher-sheet .loc-btn,.launcher-sheet #vehicle-select .seg-btn {min-width:0;min-height:62px;margin:0;padding:7px;line-height:1.08;overflow-wrap:anywhere;color:#f2f6ff;background:#ffffff0b;border:1px solid #ffffff33;border-radius:11px;text-align:left;}
+    .launcher-sheet .loc-btn small {color:#c4d2e8;font-size:clamp(9px,1.65vw,11px);line-height:1.13;}
+    .launcher-sheet .loc-btn.selected,.launcher-sheet #vehicle-select .seg-btn.selected {background:#d795332f;border-color:#ffc86d;color:#ffdd9b;}
+    .launcher-sheet #vehicle-select {display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:7px;}
+    .launcher-sheet #vehicle-select .seg-btn {display:flex;align-items:center;gap:6px;min-height:48px;justify-content:flex-start;}
+    .launcher-car {display:inline-flex;flex:none;width:36px;color:#b9c9de;}
+    .launcher-car svg {width:100%;height:auto;overflow:visible;}
+    .launcher-labels {font-weight:750;}
+    .launcher-sheet .swatch-row {gap:8px;}
+    .launcher-sheet .swatch-btn {min-width:34px;min-height:34px;}
+    .launcher-fields {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;}
+    .launcher-fields label {display:grid;gap:4px;color:#cad9ef;font-size:12px;font-weight:750;}
+    .launcher-fields label[hidden] {display:none;}
+    .launcher-fields select {width:100%;min-width:0;min-height:39px;border-radius:9px;border:1px solid #b5c8e750;font:inherit;color:#fff;background:#1a293e;padding:5px 7px;text-overflow:ellipsis;}
+    @media(max-width:600px) {
+      .launcher-dock {grid-template-columns:repeat(4,minmax(0,1fr));gap:5px;}
+      .launcher-tile {grid-template-columns:1fr;text-align:center;min-height:48px;padding:4px;}
+      .launcher-icon {grid-row:auto;font-size:16px;}
+      .launcher-tile .launcher-car {margin:auto;width:27px;}
+      #start-modal .launcher-dock #btn-start {grid-column:1/-1;min-height:40px;}
+    }
+    @media(max-width:510px) and (orientation:portrait) {
+      .launcher-sheet #location-select,.launcher-sheet #vehicle-select,.launcher-fields {grid-template-columns:repeat(2,minmax(0,1fr));}
+    }
+    @media (max-height:365px) {
+      #start-modal .launcher-kicker {display:none;}
+      .launcher-sheet .loc-btn,.launcher-sheet #vehicle-select .seg-btn {min-height:42px;padding:5px;}
+    }
+
+
+    /* Race controls and telemetry stay behind the start and results screens. */
+    body:has(#start-modal:not([hidden]), #finish-modal:not([hidden]))
+      :is(.hud-top, .hud-bottom, .mobile-speed-pill, .touch-pad, .center-alerts, .countdown-num) {
+      display: none !important;
+    }
+    .touch-btn.drift-btn.pressed {
+      background: #d97706;
+      color: white;
+      border-color: #ffe294;
+    }
+    .finish-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1.8fr;
+      gap: 8px;
+    }
+    .finish-actions button {
+      margin: 0;
+      min-width: 0;
+      padding: 8px 4px;
+      min-height: 46px;
+      font-size: 13px;
+    }
+    .finish-actions .secondary {
+      background: rgba(128, 144, 166, .16);
+      border: 1px solid var(--hud-border);
+      color: var(--hud-ink);
+      box-shadow: none;
+    }
+    #finish-modal .modal-card { width: min(540px, 100%); }
+    @media (max-height: 440px) {
+      #finish-modal { padding: 8px; }
+      #finish-modal .modal-card { padding: 12px; }
+      #finish-modal .modal-sub, #finish-eyebrow { display: none; }
+      #finish-title { margin: 0; font-size: 19px; }
+      .finish-grid { margin: 10px 0; gap: 6px; }
+      .finish-cell { padding: 5px 9px; }
+      .finish-cell .stat-val { font-size: 16px; }
+    }
+    body[data-appearance="light"] .loc-btn.selected,
+    body[data-appearance="light"] .loc-btn.selected small { color: #ffe3a3; }
+    [hidden] { display:none !important; }
+    #start-modal .launcher-head { width:100%; }
+    .launcher-kicker { color:#ffce72; }
+    #career-note, .drive-help { color:#e4ecfc; line-height:1.45; font-size:13px; margin:12px 0 0; }
+    .drive-help { padding:9px 13px; background:#071222c9; border-radius:12px; }
+    #location-select button:disabled, #vehicle-select button:disabled { opacity:.58; }
+    .award { color:#ffd168; font-size:11px; display:block; margin-top:4px; }
+    #lives { font-size:15px; color:#ff776e; background:#111c2cda; padding:4px 9px; border-radius:10px; }
+    #pause-panel { z-index:52; background:#061220a8; }
+    #pause-panel .modal-card, #finish-modal .modal-card {
+      background:#101f33ed; color:white; border:1px solid #ffffff38;
+      width:min(510px,96vw); padding:16px;
+    }
+    #pause-panel h2 { margin:0 0 10px; font-size:21px; }
+    #pause-controls { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+    #pause-controls button { min-height:40px; }
+    #pause-controls button:first-child { grid-column:1/-1; margin:0; }
+    #finish-modal .stat-label, #finish-modal .modal-sub { color:#bcd1ec; }
+    #finish-modal .modal-sub { display:block; margin:6px 0; }
+    #finish-modal .finish-actions .secondary { color:#fff; border-color:#ffffff35; }
+    #btn-start { line-height:1.1; }
+    #start-modal .launcher-dock #btn-start { font-size:clamp(13px,1.9vw,18px); }
+    #start-modal .launcher-sheet, .modal-card { touch-action:pan-y; }
+    #launcher-options .launcher-fields { gap:8px; }
+    #launcher-options input { accent-color:#ffae38; }
+    #launcher-options .pref { display:flex; align-items:center; gap:5px; }
+    #launcher-options .pref input { width:20px; height:20px; }
+    #pause-panel .launcher-close { color:white; }
+    #pause-controls #pause-menu { color:#ffce72; }
+    @media(max-height:360px){ #pause-controls button {min-height:32px;padding:4px;} }
+    #pause-controls button:disabled { opacity:.4; }
+    .finish-actions:has(#btn-next-track[hidden]) {grid-template-columns:1fr 1fr;}
+    .finish-actions:has(#btn-next-track[hidden]) #btn-again {background:#bb550a;}
+    .launcher-sheet .loc-btn .award {color:#ffd168;}
+    .launcher-sheet .loc-btn:disabled .award {color:#dbe5fb;}
+    .launcher-sheet #vehicle-select button:disabled {flex-wrap:wrap;}
+    .race-stats .stat-val,.race-stats .stat-label {color:white;}
+    .race-stats {background:#111c2cda;}
+    .touch-btn { -webkit-tap-highlight-color: transparent; }
+    .launcher-tile { -webkit-tap-highlight-color: transparent; }
+    #finish-title { color:white; }
+    #finish-modal .modal-eyebrow {color:#ffd168;}
+    @media (max-height:340px) {
+      #finish-modal .modal-card, #pause-panel .modal-card {padding:9px;}
+      .finish-grid {margin:6px 0;}
+      #pause-controls {gap:4px;}
+    }
   </style>
 </head>
 <body>
@@ -993,6 +1155,7 @@
   <!-- Top HUD -->
   <div class="hud-top" data-qualia-export="omit">
     <div class="hud-left-col">
+      <div id="lives" hidden></div>
       <div class="race-stats glass">
         <div class="stat-block" id="pos-block">
           <span class="stat-label">Позиция</span>
@@ -1028,6 +1191,8 @@
 
     <div class="hud-right-col">
       <div class="mobile-quick-btns">
+        <button class="mobile-icon-btn" id="quick-music" hidden type="button" aria-label="Музыка" aria-pressed="false">♫</button>
+        <button class="mobile-icon-btn" id="pause-game" aria-label="Пауза">Ⅱ</button>
         <button class="mobile-icon-btn" id="btn-mobile-cam" type="button" title="Сменить камеру" aria-label="Сменить камеру">🎥</button>
         <button class="mobile-icon-btn" id="btn-mobile-drawer" type="button" title="Настройки, трассы и управление">⚙️</button>
       </div>
@@ -1041,6 +1206,7 @@
         <button class="pill-btn active" id="btn-gfx" type="button" title="Качество графики (Простая / Средняя / Ультра)">✨ Ультра</button>
         <button class="pill-btn" id="btn-cam" type="button" title="Камера (C)">🎥 Позади</button>
         <button class="pill-btn" id="btn-lights" type="button" title="Фары (H)">💡 Фары</button>
+        <button class="pill-btn" id="desktop-music" type="button">♫ Музыка</button>
         <button class="pill-btn" id="btn-audio" type="button" title="Звук (M)">🔇 Звук</button>
         <button class="pill-btn" id="btn-touch" type="button" title="Экранные кнопки">🎮 Кнопки</button>
         <button class="pill-btn" id="btn-menu" type="button" title="Меню / Рестарт">↺ Меню</button>
@@ -1088,6 +1254,7 @@
       <div class="tilt-badge" id="tilt-badge">📱 Наклоняйте телефон для руля</div>
     </div>
 
+    <div id="start-tip" hidden>С газа ↑ нитро · ↖ дрифт</div>
     <div class="touch-pedals">
       <div class="touch-aux-row">
         <button class="touch-btn aux-btn drift-btn" data-key="drift" type="button">ДРИФТ</button>
@@ -1132,18 +1299,13 @@
     </div>
   </div>
 
-  <!-- Start Modal -->
+  <!-- Start launcher -->
   <div class="modal-backdrop" id="start-modal" data-qualia-export="omit">
-    <div class="modal-card">
-      <div class="modal-eyebrow">Реалистичные трассы мира 3D</div>
-      <h1 id="menu-title">Горный обрыв 4×4: За горизонтом</h1>
-      <p class="modal-sub" id="menu-sub">
-        Выбирай любую из 10 уникальных трасс с разной геометрией кругов: от альпийского обрыва, пустыни и снежного перевала
-        до огненной кальдеры, золотого каньона, долины Сакуры и неонового мегаполиса.
-      </p>
-
-      <div class="option-group">
-        <span class="option-label">Локация / Уровень (10 уникальных трасс)</span>
+    <div class="launcher">
+      <header class="launcher-head"><div class="launcher-kicker">Карьера · 0 / 30 ★</div><h1 id="menu-title">Горный обрыв 4×4: За горизонтом</h1></header>
+      <nav class="launcher-dock" aria-label="Параметры заезда"><button type="button" class="launcher-tile" data-launch-sheet="launcher-tracks" aria-haspopup="dialog"><span class="launcher-icon" aria-hidden="true" id="launcher-track-icon">🏔️</span><span class="launcher-label">Трасса</span><span class="launcher-value" id="launcher-track-value">Горный серпантин</span></button><button type="button" class="launcher-tile" data-launch-sheet="launcher-garage" aria-haspopup="dialog"><span id="launcher-vehicle-icon" class="launcher-icon launcher-car" aria-hidden="true"></span><span class="launcher-label">Гараж</span><span class="launcher-value" id="launcher-vehicle-value">Джип 4×4</span></button><button type="button" class="launcher-tile" data-launch-sheet="launcher-race" aria-haspopup="dialog"><span class="launcher-icon" aria-hidden="true" >🏁</span><span class="launcher-label">Режим</span><span class="launcher-value" id="launcher-mode-value">Гонка</span></button><button type="button" class="launcher-tile" data-launch-sheet="launcher-options" aria-haspopup="dialog"><span class="launcher-icon" aria-hidden="true" >⚙️</span><span class="launcher-label">Настройки</span><span class="launcher-value" id="launcher-setup-value">Ультра</span></button><button class="primary-cta" id="btn-start" type="button">СТАРТ</button></nav>
+      <dialog class="launcher-sheet" id="launcher-tracks" aria-labelledby="launcher-tracks-title"><div class="launcher-sheet-body"><header class="launcher-sheet-head"><h2 id="launcher-tracks-title">Выбор трассы</h2><button class="launcher-close" type="button" aria-label="Закрыть: Выбор трассы">Готово</button></header><div class="option-group">
+        <span class="option-label">10 трасс</span>
         <div class="loc-grid" id="location-select">
           <button class="loc-btn selected" data-location="cliff" type="button">
             <span>🏔️ 1. Горный серпантин</span>
@@ -1186,43 +1348,8 @@
             <small>Эстакада Гран-при, небоскрёбы и неон</small>
           </button>
         </div>
-      </div>
-
-      <div class="option-group">
-        <span class="option-label">Режим</span>
-        <div class="seg-row" id="mode-select">
-          <button class="seg-btn selected" data-mode="race" type="button">🏁 Гонка (2 круга)</button>
-          <button class="seg-btn" data-mode="cruise" type="button">🌲 Свободная поездка</button>
-        </div>
-      </div>
-
-      <div class="option-group" id="race-grid-group">
-        <span class="option-label">Участники гонки (включая вас)</span>
-        <div class="seg-row" id="race-grid-select">
-          <button class="seg-btn selected" data-grid="4" type="button" aria-pressed="true">4</button>
-          <button class="seg-btn" data-grid="6" type="button" aria-pressed="false">6</button>
-          <button class="seg-btn" data-grid="8" type="button" aria-pressed="false">8</button>
-        </div>
-      </div>
-
-      <div class="option-group" id="difficulty-group">
-        <span class="option-label">Сложность соперников</span>
-        <div class="seg-row" id="difficulty-select">
-          <button class="seg-btn" data-difficulty="easy" type="button">🟢 Лёгкий</button>
-          <button class="seg-btn selected" data-difficulty="medium" type="button">🟡 Средний</button>
-          <button class="seg-btn" data-difficulty="hard" type="button">🔴 Сложный (Профи)</button>
-        </div>
-      </div>
-
-      <div class="option-group">
-        <span class="option-label">Направление трассы</span>
-        <div class="seg-row" id="direction-select">
-          <button class="seg-btn selected" data-dir="1" type="button">↪️ Прямой маршрут (обрыв справа)</button>
-          <button class="seg-btn" data-dir="-1" type="button">↩️ Обратный маршрут (обрыв слева)</button>
-        </div>
-      </div>
-
-      <div class="option-group">
+      </div></div></dialog>
+      <dialog class="launcher-sheet" id="launcher-garage" aria-labelledby="launcher-garage-title"><div class="launcher-sheet-body"><header class="launcher-sheet-head"><h2 id="launcher-garage-title">Гараж</h2><button class="launcher-close" type="button" aria-label="Закрыть: Гараж">Готово</button></header><div class="option-group">
         <span class="option-label">Транспорт</span>
         <div class="seg-row" id="vehicle-select">
           <button class="seg-btn selected" data-vehicle="jeep" type="button">🚙 Джип 4x4</button>
@@ -1235,29 +1362,7 @@
           <button class="seg-btn" data-vehicle="superbike" type="button">🏍 Спортбайк</button>
         </div>
         <div class="spec-hint" id="vehicle-spec-hint">137 км/ч · Внедорожная устойчивость</div>
-      </div>
-
-      <div class="option-group">
-        <span class="option-label">Качество графики</span>
-        <div class="seg-row" id="gfx-select">
-          <button class="seg-btn" data-gfx="simple" type="button">📦 Простая (классика)</button>
-          <button class="seg-btn" data-gfx="medium" type="button">⚙️ Средняя</button>
-          <button class="seg-btn selected" data-gfx="ultra" type="button">✨ Ультра (HDR)</button>
-        </div>
-      </div>
-
-      <div class="option-group">
-        <span class="option-label">Погода и освещение</span>
-        <div class="seg-row" id="weather-select">
-          <button class="seg-btn selected" data-weather="day" type="button">☀️ День</button>
-          <button class="seg-btn" data-weather="sunset" type="button">🌅 Закат</button>
-          <button class="seg-btn" data-weather="mist" type="button">🌫️ Туман</button>
-          <button class="seg-btn" data-weather="night" type="button">🌙 Ночь</button>
-          <button class="seg-btn" data-weather="storm" type="button">⛈️ Гроза</button>
-        </div>
-      </div>
-
-      <div class="option-group">
+      </div><div class="option-group">
         <span class="option-label">Цвет кузова</span>
         <div class="swatch-row" id="color-select">
           <button class="swatch-btn selected" data-color="#d97724" style="background:#d97724" title="Янтарная охра" type="button"></button>
@@ -1266,12 +1371,70 @@
           <button class="swatch-btn" data-color="#227b94" style="background:#227b94" title="Горная бирюза" type="button"></button>
           <button class="swatch-btn" data-color="#d4b46a" style="background:#d4b46a" title="Пустынный песок" type="button"></button>
         </div>
-      </div>
-
-      <button class="primary-cta" id="btn-start" type="button">ПОЕХАЛИ!</button>
+      </div></div></dialog>
+      <dialog class="launcher-sheet" id="launcher-race" aria-labelledby="launcher-race-title"><div class="launcher-sheet-body"><header class="launcher-sheet-head"><h2 id="launcher-race-title">Режим заезда</h2><button class="launcher-close" type="button" aria-label="Закрыть: Режим заезда">Готово</button></header><div class="launcher-fields"></div><div class="option-group">
+        <span class="option-label">Режим</span>
+        <div class="seg-row" id="mode-select">
+          <button class="seg-btn selected" data-mode="career" type="button">🏆 Карьера</button>
+          <button class="seg-btn" data-mode="race" type="button">🏁 Быстрая гонка</button>
+          <button class="seg-btn" data-mode="cruise" type="button">🌲 Свободная поездка</button>
+        </div>
+      </div><div class="option-group" id="race-grid-group">
+        <span class="option-label">Участники гонки (включая вас)</span>
+        <div class="seg-row" id="race-grid-select">
+          <button class="seg-btn selected" data-grid="4" type="button" aria-pressed="true">4</button>
+          <button class="seg-btn" data-grid="6" type="button" aria-pressed="false">6</button>
+          <button class="seg-btn" data-grid="8" type="button" aria-pressed="false">8</button>
+        </div>
+      </div><div class="option-group" id="difficulty-group">
+        <span class="option-label">Сложность соперников</span>
+        <div class="seg-row" id="difficulty-select">
+          <button class="seg-btn" data-difficulty="easy" type="button">🟢 Лёгкий</button>
+          <button class="seg-btn selected" data-difficulty="medium" type="button">🟡 Средний</button>
+          <button class="seg-btn" data-difficulty="hard" type="button">🔴 Сложный (Профи)</button>
+        </div>
+      </div></div></dialog><dialog class="launcher-sheet" id="launcher-options" aria-labelledby="launcher-options-title"><div class="launcher-sheet-body"><header class="launcher-sheet-head"><h2 id="launcher-options-title">Настройки заезда</h2><button class="launcher-close" type="button" aria-label="Закрыть: Настройки заезда">Готово</button></header><div class="launcher-fields"></div><div class="option-group">
+        <span class="option-label">Направление трассы</span>
+        <div class="seg-row" id="direction-select">
+          <button class="seg-btn selected" data-dir="1" type="button">↪️ Прямой маршрут (обрыв справа)</button>
+          <button class="seg-btn" data-dir="-1" type="button">↩️ Обратный маршрут (обрыв слева)</button>
+        </div>
+      </div><div class="option-group">
+        <span class="option-label">Качество графики</span>
+        <div class="seg-row" id="gfx-select">
+          <button class="seg-btn" data-gfx="simple" type="button">📦 Простая (классика)</button>
+          <button class="seg-btn" data-gfx="medium" type="button">⚙️ Средняя</button>
+          <button class="seg-btn selected" data-gfx="ultra" type="button">✨ Ультра (HDR)</button>
+        </div>
+      </div><div class="option-group">
+        <span class="option-label">Погода и освещение</span>
+        <div class="seg-row" id="weather-select">
+          <button class="seg-btn selected" data-weather="day" type="button">☀️ День</button>
+          <button class="seg-btn" data-weather="sunset" type="button">🌅 Закат</button>
+          <button class="seg-btn" data-weather="mist" type="button">🌫️ Туман</button>
+          <button class="seg-btn" data-weather="night" type="button">🌙 Ночь</button>
+          <button class="seg-btn" data-weather="storm" type="button">⛈️ Гроза</button>
+        </div>
+      </div></div></dialog>
     </div>
   </div>
 
+  <div class="modal-backdrop" id="pause-panel" hidden>
+    <div class="modal-card">
+      <h2>Пауза</h2>
+      <div id="pause-controls">
+        <button class="primary-cta" id="resume-game">Продолжить</button>
+        <button class="launcher-close" id="return-road">Вернуть на дорогу</button>
+        <button class="launcher-close" id="pause-retry">Заново</button>
+        <button class="launcher-close" id="pause-steer">Управление</button>
+        <button class="launcher-close" id="pause-auto">Автогаз</button>
+        <button class="launcher-close" id="pause-sound">Звук</button>
+        <button class="launcher-close" id="pause-music">Музыка</button>
+        <button class="launcher-close" id="pause-graphics">Графика</button>
+        <button class="launcher-close" id="pause-menu">В меню</button>
+      </div>
+    </div>
+  </div>
   <!-- Finish Modal -->
   <div class="modal-backdrop" id="finish-modal" hidden data-qualia-export="omit">
     <div class="modal-card">
@@ -1298,7 +1461,11 @@
         </div>
       </div>
 
-      <button class="primary-cta" id="btn-again" type="button">НОВЫЙ ЗАЕЗД</button>
+      <div class="finish-actions">
+        <button class="primary-cta secondary" id="btn-finish-menu" type="button">В меню</button>
+        <button class="primary-cta secondary" id="btn-again" type="button">Заново</button>
+        <button class="primary-cta" id="btn-next-track" type="button">Следующая трасса</button>
+      </div>
     </div>
   </div>
 
@@ -1427,7 +1594,7 @@
           antialias: true,
           alpha: false,
           powerPreference: 'high-performance',
-          preserveDrawingBuffer: true,
+          preserveDrawingBuffer: false,
         });
       } catch (err) {
         showNotice(
@@ -1438,7 +1605,14 @@
         return;
       }
 
-      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+      // A dense touch screen should not force a full-density WebGL render.
+      const phoneRenderer = /Android|iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.maxTouchPoints > 0 && window.matchMedia('(pointer: coarse)').matches);
+      const ultraPixelRatio = () => Math.min(window.devicePixelRatio || 1, phoneRenderer ? Math.min(1.25, Math.sqrt(1050000 / Math.max(1, innerWidth * innerHeight))) : 2);
+      let budgetFrames=0, slowFrames=0, skipBloom=false;
+      let lastPhoneShadowAt = -Infinity;
+      let lastPhoneMinimapAt = -Infinity;
+      renderer.setPixelRatio(1);
       renderer.setSize(stageEl.clientWidth || window.innerWidth, stageEl.clientHeight || window.innerHeight);
       renderer.outputColorSpace = THREE.SRGBColorSpace;
       renderer.toneMapping = THREE.ACESFilmicToneMapping;
@@ -1601,7 +1775,7 @@
           const cw = stageEl.clientWidth || window.innerWidth;
           const ch = stageEl.clientHeight || window.innerHeight;
           composer = new EffectComposer(renderer);
-          composer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+          composer.setPixelRatio(1);
           composer.setSize(cw, ch);
           composer.addPass(new RenderPass(scene, camera));
           bloomPass = new UnrealBloomPass(new THREE.Vector2(cw, ch), 0.24, 0.48, 0.88);
@@ -1808,7 +1982,8 @@
 
       const sunLight = new THREE.DirectionalLight(0xfff4de, 2.25);
       sunLight.castShadow = true;
-      sunLight.shadow.mapSize.set(2048, 2048);
+      const shadowSize = phoneRenderer ? 768 : 2048;
+      sunLight.shadow.mapSize.set(shadowSize, shadowSize);
       sunLight.shadow.camera.near = 10;
       sunLight.shadow.camera.far = 360;
       const shSize = 85;
@@ -3609,7 +3784,7 @@
       };
 
       let activeLocId = 'cliff';
-      let activeGfxQuality = 'ultra'; // 'simple' | 'medium' | 'ultra'
+      let activeGfxQuality = 'medium'; // 'simple' | 'medium' | 'ultra'
       let activeLoc = LOCATIONS.cliff;
       const TRACK_N = 720;
       const UP = new THREE.Vector3(0, 1, 0);
@@ -4351,6 +4526,7 @@
         // Outer valley / dunes / marsh / ocean seabed + distant alpine horizon ring
         {
           const segs = 148;
+          const depths = new Uint8Array((segs+1)**2);
           const size = 2200;
           const geo = new THREE.PlaneGeometry(size, size, segs, segs);
           geo.rotateX(-Math.PI / 2);
@@ -4361,6 +4537,7 @@
             const x = pos.getX(i);
             const z = pos.getZ(i);
             const y = clampMassifVertexForRoad(x, evalValleyHeight(x, z), z);
+            depths[i]=Math.round(255*Math.max(0,Math.min(1,(y+10)/32)));
             pos.setY(i, y);
 
             let col;
@@ -4384,6 +4561,9 @@
             colors[i * 3 + 1] = col.g;
             colors[i * 3 + 2] = col.b;
           }
+          valleyBed = new THREE.DataTexture(depths,segs+1,segs+1,THREE.RedFormat);
+          valleyBed.minFilter=valleyBed.magFilter=THREE.LinearFilter;
+          valleyBed.needsUpdate=true;
           geo.setAttribute('color', new THREE.BufferAttribute(colors, 3));
           geo.computeVertexNormals();
           const outerPBR = locId === 'desert' || locId === 'snow' || locId === 'swamp' ? centralPBR : forestPBR;
@@ -4401,6 +4581,7 @@
       }
 
       // ---------- Biome Water Systems: Emerald River, Mirror Swamp & Gerstner Ocean ----------
+      let valleyBed=null, surfaceWater=null;
       const waterUniforms = {
         uTime: { value: 0 },
         uSunDir: skyUniforms.uSunDir,
@@ -4454,246 +4635,118 @@
           return;
         }
 
-        if (locId === 'neon') {
-          // Reflective Midnight Cyber-Harbor Water shimmering with Cyan & Magenta City Reflections!
-          const neonBayMat = new THREE.ShaderMaterial({
-            uniforms: waterUniforms,
-            transparent: true,
-            vertexShader: `
-              varying vec3 vWorldPos;
-              void main() {
-                vec4 wp = modelMatrix * vec4(position, 1.0);
-                vWorldPos = wp.xyz;
-                gl_Position = projectionMatrix * viewMatrix * wp;
-              }
-            `,
-            fragmentShader: `
-              uniform float uTime;
-              varying vec3 vWorldPos;
-              void main() {
-                float w = sin(vWorldPos.x * 0.18 + uTime * 2.2) * cos(vWorldPos.z * 0.16 - uTime * 1.7);
-                float streak1 = pow(max(0.0, sin(vWorldPos.x * 0.03 + w * 0.9)), 6.0);
-                float streak2 = pow(max(0.0, cos(vWorldPos.z * 0.035 - w * 0.8)), 6.0);
-                vec3 base = vec3(0.02, 0.04, 0.10);
-                vec3 col = base + vec3(0.05, 0.72, 1.15) * streak1 * 0.65 + vec3(0.95, 0.22, 0.95) * streak2 * 0.55;
-                gl_FragColor = vec4(col, 0.95);
-              }
-            `,
-          });
-          const bayGeo = new THREE.PlaneGeometry(2600, 2600, 1, 1);
-          bayGeo.rotateX(-Math.PI / 2);
-          const bayMesh = new THREE.Mesh(bayGeo, neonBayMat);
-          bayMesh.position.y = 3.5;
-          worldGroup.add(bayMesh);
-          return;
-        }
-
-        if (locId === 'coast') {
-          const oceanMat = new THREE.ShaderMaterial({
-            uniforms: waterUniforms,
-            transparent: true,
-            vertexShader: `
-              uniform float uTime;
-              varying vec3 vWorldPos;
-              varying float vWaveH;
-              void main() {
-                vec4 wp = modelMatrix * vec4(position, 1.0);
-                float r = length(wp.xz);
-                float swell = sin(r * 0.06 - uTime * 2.0) * 0.55 +
-                              cos(wp.x * 0.05 + wp.z * 0.04 - uTime * 1.4) * 0.35 +
-                              sin(wp.x * 0.13 - wp.z * 0.11 + uTime * 2.6) * 0.18;
-                wp.y += swell;
-                vWaveH = swell;
-                vWorldPos = wp.xyz;
-                gl_Position = projectionMatrix * viewMatrix * wp;
-              }
-            `,
-            fragmentShader: `
-              uniform float uTime;
-              uniform vec3 uSunDir;
-              uniform vec3 uSunColor;
-              uniform vec3 uHorizonColor;
-              uniform vec3 uTopColor;
-              uniform float uLightning;
-              varying vec3 vWorldPos;
-              varying float vWaveH;
-
-              float wave(vec2 p) {
-                return sin(p.x * 0.16 + uTime * 1.8) * cos(p.y * 0.13 - uTime * 1.5) +
-                       0.5 * sin(p.x * 0.38 - p.y * 0.31 + uTime * 2.7) +
-                       0.26 * cos(p.x * 0.72 + p.y * 0.64 - uTime * 3.5);
-              }
-
-              void main() {
-                float r = length(vWorldPos.xz);
-                float eps = 0.6;
-                float w0 = wave(vWorldPos.xz);
-                float wx = wave(vWorldPos.xz + vec2(eps, 0.0));
-                float wz = wave(vWorldPos.xz + vec2(0.0, eps));
-                vec3 n = normalize(vec3((w0 - wx) * 0.25, 1.0, (w0 - wz) * 0.25));
-
-                vec3 vDir = normalize(cameraPosition - vWorldPos);
-                float fresnel = 0.05 + 0.95 * pow(1.0 - max(dot(n, vDir), 0.0), 4.0);
-
-                float deepMix = smoothstep(375.0, 620.0, r);
-                vec3 shallowTurq = vec3(0.06, 0.62, 0.64);
-                vec3 deepCobalt = vec3(0.02, 0.17, 0.36);
-                vec3 baseCol = mix(shallowTurq, deepCobalt, deepMix);
-
-                vec3 skyRefl = mix(uHorizonColor, uTopColor, 0.42) + vec3(0.5, 0.7, 1.0) * uLightning;
-                vec3 col = mix(baseCol, skyRefl * 0.96, clamp(fresnel * 0.80, 0.0, 0.88));
-
-                float shoreBand = 1.0 - smoothstep(355.0, 445.0, r);
-                float surfRoll = sin(r * 0.14 - uTime * 2.8 + w0 * 1.6);
-                float surfFoam = shoreBand * smoothstep(0.32, 0.88, surfRoll) * 0.85;
-                float whiteCap = smoothstep(0.72, 1.15, vWaveH + w0 * 0.3) * 0.42;
-                col = mix(col, vec3(0.95, 0.98, 1.0), clamp(surfFoam + whiteCap, 0.0, 0.92));
-
-                vec3 h = normalize(normalize(uSunDir) + vDir);
-                float spec = pow(max(dot(n, h), 0.0), 160.0);
-                float glints = pow(max(dot(n, h), 0.0), 26.0);
-                col += uSunColor * (spec * 1.9 + glints * 0.25);
-
-                float dist = length(cameraPosition - vWorldPos);
-                float fade = 1.0 - smoothstep(750.0, 1950.0, dist);
-                gl_FragColor = vec4(col, 0.93 * fade + 0.06);
-              }
-            `,
-          });
-          const oceanGeo = new THREE.PlaneGeometry(3200, 3200, 96, 96);
-          oceanGeo.rotateX(-Math.PI / 2);
-          const oceanMesh = new THREE.Mesh(oceanGeo, oceanMat);
-          oceanMesh.position.y = 2.0;
-          worldGroup.add(oceanMesh);
-          return;
-        }
-
-        if (locId === 'swamp') {
-          const swampMat = new THREE.ShaderMaterial({
-            uniforms: waterUniforms,
-            transparent: true,
-            vertexShader: `
-              varying vec3 vWorldPos;
-              void main() {
-                vec4 wp = modelMatrix * vec4(position, 1.0);
-                vWorldPos = wp.xyz;
-                gl_Position = projectionMatrix * viewMatrix * wp;
-              }
-            `,
-            fragmentShader: `
-              uniform float uTime;
-              uniform vec3 uSunDir;
-              uniform vec3 uSunColor;
-              uniform vec3 uHorizonColor;
-              uniform vec3 uTopColor;
-              uniform float uLightning;
-              varying vec3 vWorldPos;
-
-              float ripple(vec2 p) {
-                return sin(p.x * 0.35 + uTime * 0.65) * cos(p.y * 0.32 - uTime * 0.55) +
-                       0.45 * sin(p.x * 0.85 - p.y * 0.72 + uTime * 1.1);
-              }
-
-              void main() {
-                float w0 = ripple(vWorldPos.xz);
-                float wx = ripple(vWorldPos.xz + vec2(0.5, 0.0));
-                float wz = ripple(vWorldPos.xz + vec2(0.0, 0.5));
-                vec3 n = normalize(vec3((w0 - wx) * 0.09, 1.0, (w0 - wz) * 0.09));
-
-                vec3 vDir = normalize(cameraPosition - vWorldPos);
-                float fresnel = 0.08 + 0.92 * pow(1.0 - max(dot(n, vDir), 0.0), 3.6);
-
-                vec3 peatDark = vec3(0.04, 0.07, 0.04);
-                vec3 oliveShallow = vec3(0.09, 0.14, 0.06);
-                float duckweed = smoothstep(0.62, 0.92, sin(vWorldPos.x * 0.11) * cos(vWorldPos.z * 0.13) + sin((vWorldPos.x + vWorldPos.z) * 0.24) * 0.45);
-                vec3 waterCol = mix(peatDark, oliveShallow, 0.5 + 0.3 * clamp(w0, -1.0, 1.0));
-                waterCol = mix(waterCol, vec3(0.22, 0.34, 0.13), duckweed * 0.72);
-
-                vec3 skyRefl = mix(uHorizonColor, uTopColor, 0.32) + vec3(0.45, 0.65, 0.95) * uLightning;
-                vec3 col = mix(waterCol, skyRefl * 0.78, clamp(fresnel * (0.85 - duckweed * 0.55), 0.0, 0.85));
-
-                vec3 h = normalize(normalize(uSunDir) + vDir);
-                float spec = pow(max(dot(n, h), 0.0), 90.0) * (1.0 - duckweed * 0.75);
-                col += uSunColor * spec * 0.95;
-
-                gl_FragColor = vec4(col, 0.94);
-              }
-            `,
-          });
-          const swGeo = new THREE.PlaneGeometry(2000, 2000, 1, 1);
-          swGeo.rotateX(-Math.PI / 2);
-          const swMesh = new THREE.Mesh(swGeo, swampMat);
-          swMesh.position.y = 2.4;
-          worldGroup.add(swMesh);
-          return;
-        }
-
-        const riverMat = new THREE.ShaderMaterial({
-          uniforms: waterUniforms,
-          transparent: true,
-          vertexShader: `
-            varying vec3 vWorldPos;
-            varying vec2 vUv;
-            void main() {
-              vUv = uv;
-              vec4 wp = modelMatrix * vec4(position, 1.0);
-              vWorldPos = wp.xyz;
-              gl_Position = projectionMatrix * viewMatrix * wp;
+        // Sample two scales of wind-driven water normals, with hardware mipmaps
+        // to keep distant highlights stable while the camera is moving.
+        const rippleMap = cachedTex('rippleNormals', () => {
+          const n=128, pixels=new Uint8Array(n*n*4);
+          const rng=mulberry32(741);
+          const waves=Array.from({length:18},(_,i)=>[
+            1+Math.floor(rng()*12), Math.floor(rng()*28)-14, rng()*6.283, .24/(1+i*.12)
+          ]);
+          for(let z=0;z<n;z++) for(let x=0;x<n;x++) {
+            let dx=0,dz=0,h=0;
+            for(const [a,b,p,k] of waves) {
+              const t=(a*x+b*z)*Math.PI*2/n+p, d=Math.cos(t)*k;
+              dx+=a*d/9; dz+=b*d/9; h+=Math.sin(t)*k;
             }
-          `,
-          fragmentShader: `
-            uniform float uTime;
-            uniform vec3 uSunDir;
-            uniform vec3 uSunColor;
-            uniform vec3 uHorizonColor;
-            uniform vec3 uTopColor;
-            uniform float uLightning;
-            varying vec3 vWorldPos;
-            varying vec2 vUv;
-
-            float wave(vec2 p) {
-              return sin(p.x * 0.14 + uTime * 1.45) * cos(p.y * 0.11 - uTime * 1.15) +
-                     0.55 * sin(p.x * 0.33 - p.y * 0.29 + uTime * 2.3) +
-                     0.28 * cos(p.x * 0.67 + p.y * 0.58 - uTime * 3.1);
-            }
-
-            void main() {
-              float eps = 0.65;
-              float w0 = wave(vWorldPos.xz);
-              float wx = wave(vWorldPos.xz + vec2(eps, 0.0));
-              float wz = wave(vWorldPos.xz + vec2(0.0, eps));
-              vec3 n = normalize(vec3((w0 - wx) * 0.22, 1.0, (w0 - wz) * 0.22));
-
-              vec3 vDir = normalize(cameraPosition - vWorldPos);
-              float fresnel = 0.06 + 0.94 * pow(1.0 - max(dot(n, vDir), 0.0), 4.2);
-
-              vec3 deep = vec3(0.03, 0.24, 0.30);
-              vec3 glacial = vec3(0.09, 0.50, 0.48);
-              vec3 waterCol = mix(deep, glacial, 0.42 + 0.24 * clamp(w0, -1.0, 1.0));
-
-              vec3 skyRefl = mix(uHorizonColor, uTopColor, 0.35) + vec3(0.45, 0.65, 0.95) * uLightning;
-              vec3 col = mix(waterCol, skyRefl * 0.92, clamp(fresnel * 0.78, 0.0, 0.85));
-
-              vec3 h = normalize(normalize(uSunDir) + vDir);
-              float spec = pow(max(dot(n, h), 0.0), 120.0);
-              float broadSpec = pow(max(dot(n, h), 0.0), 18.0);
-              col += uSunColor * (spec * 1.45 + broadSpec * 0.22);
-
-              float foam = smoothstep(1.22, 1.62, w0);
-              col = mix(col, vec3(0.90, 0.97, 1.0), foam * 0.35);
-
-              float dist = length(cameraPosition - vWorldPos);
-              float fade = 1.0 - smoothstep(460.0, 1320.0, dist);
-              gl_FragColor = vec4(col, 0.90 * fade + 0.08);
-            }
-          `,
+            const j=(z*n+x)*4;
+            pixels[j]=Math.max(0,Math.min(255,128+dx*102));
+            pixels[j+1]=Math.max(0,Math.min(255,128+dz*102));
+            pixels[j+2]=Math.max(0,Math.min(255,128+h*97));
+            pixels[j+3]=255;
+          }
+          const tex=new THREE.DataTexture(pixels,n,n);
+          tex.wrapS=tex.wrapT=THREE.RepeatWrapping;
+          tex.generateMipmaps=true;
+          tex.minFilter=THREE.LinearMipmapLinearFilter;
+          tex.magFilter=THREE.LinearFilter;
+          tex.needsUpdate=true;
+          return tex;
         });
-
-        const riverGeo = new THREE.PlaneGeometry(1650, 1650, 1, 1);
-        riverGeo.rotateX(-Math.PI / 2);
-        const riverMesh = new THREE.Mesh(riverGeo, riverMat);
-        riverMesh.position.y = locId === 'forest' ? 5.2 : 2.0;
-        worldGroup.add(riverMesh);
+        const sea=locId==='coast', marsh=locId==='swamp', harbor=locId==='neon';
+        const waterLevel=sea?2:marsh?2.4:harbor?3.5:locId==='forest'?5.2:2;
+        const waterMat=new THREE.ShaderMaterial({
+          uniforms:{...waterUniforms, uRipples:{value:rippleMap}, uBed:{value:valleyBed},
+            uLevel:{value:waterLevel}, uStorm:{value:0}},
+          defines:{WATER_KIND:sea?1:marsh?2:harbor?3:0},
+          vertexShader:`
+            varying vec3 vWorld;
+            uniform float uTime;
+            void main(){
+              vec4 p=modelMatrix*vec4(position,1.);
+              #if WATER_KIND == 1
+                p.y+=.21*sin(dot(p.xz,vec2(.033,.019))-uTime*.92)
+                    +.13*sin(dot(p.xz,vec2(.015,-.041))-uTime*1.14);
+              #endif
+              vWorld=p.xyz;
+              gl_Position=projectionMatrix*viewMatrix*p;
+            }`,
+          fragmentShader:`
+            uniform float uTime, uLevel, uLightning, uStorm;
+            uniform vec3 uSunDir, uSunColor, uTopColor, uHorizonColor;
+            uniform sampler2D uRipples, uBed;
+            varying vec3 vWorld;
+            void main(){
+              vec2 p=vWorld.xz;
+              vec3 eye=cameraPosition-vWorld;
+              float dist=length(eye);
+              vec3 v=normalize(eye);
+              float rate=1.+uStorm*.8;
+              #if WATER_KIND == 2
+                rate*=.28;
+              #endif
+              float t=uTime*rate;
+              vec3 a=texture2D(uRipples,p*.012+vec2(-.009,.003)*t).rgb-.5;
+              vec3 b=texture2D(uRipples,mat2(.042,.025,-.025,.042)*p+vec2(.012,-.018)*t+a.xy*.014).rgb-.5;
+              vec2 slope=(a.xy*.29+b.xy*.19)*(1.+uStorm*.7);
+              #if WATER_KIND == 2
+                slope*=.44;
+              #endif
+              vec3 n=normalize(vec3(slope.x,1.,slope.y));
+              vec3 refl=reflect(-v,n);
+              float facing=clamp(dot(v,n),0.,1.);
+              float fres=.025+.955*pow(1.-facing,5.);
+              vec3 sky=mix(uHorizonColor,uTopColor,sqrt(clamp(refl.y,0.,1.)));
+              vec2 uv=clamp(.5+p/2200.,0.,1.)*(148./149.)+(.5/149.);
+              float bed=texture2D(uBed,uv).r*32.-10.;
+              float depth=max(.0,uLevel-bed+a.z*.65);
+              float surface=a.z+.48*b.z;
+              vec3 body;
+              #if WATER_KIND == 1
+                body=mix(vec3(.045,.45,.39),vec3(.006,.069,.17),smoothstep(.0,10.,depth+surface));
+              #elif WATER_KIND == 2
+                body=mix(vec3(.064,.102,.052),vec3(.012,.042,.032),smoothstep(.0,5.,depth));
+                sky*=vec3(.65,.76,.58);
+              #elif WATER_KIND == 3
+                body=vec3(.009,.042,.078);
+                float strip=fract((p.x+p.y*.23)*.038+slope.x*1.6);
+                vec3 lights=mix(vec3(.02,.58,1.),vec3(.81,.13,.54),smoothstep(-.4,.4,sin(p.x*.07)));
+                body+=lights*smoothstep(.78,.995,strip)*(.23+.2*surface);
+              #else
+                body=mix(vec3(.06,.29,.225),vec3(.009,.093,.11),smoothstep(.0,7.,depth+surface));
+              #endif
+              float light=clamp(.11+uHorizonColor.g*1.12,.13,1.);
+              body*=light*(1.+surface*.21);
+              vec3 col=mix(body,sky*.78,.12+.78*fres);
+              float spec=max(dot(refl,normalize(uSunDir)),.0);
+              col+=uSunColor*(pow(spec,160.)*1.6+pow(spec,19.)*.13);
+              #if WATER_KIND < 2
+                float foam=(1.-smoothstep(.08,1.35,depth))*smoothstep(-.23,.3,surface);
+                col=mix(col,vec3(.76,.89,.86)*light,foam*.76);
+              #endif
+              col+=vec3(.36,.52,.86)*uLightning;
+              gl_FragColor=vec4(mix(col,uHorizonColor,smoothstep(350.,1400.,dist)*.92),1.);
+              #include <tonemapping_fragment>
+              #include <colorspace_fragment>
+            }`
+        });
+        surfaceWater=waterMat;
+        const size=sea?3200:harbor?2600:marsh?2000:1650;
+        const waterGeo=new THREE.PlaneGeometry(size,size,sea?80:1,sea?80:1);
+        waterGeo.rotateX(-Math.PI/2);
+        const water=new THREE.Mesh(waterGeo,waterMat);
+        water.position.y=waterLevel;
+        worldGroup.add(water);
       }
 
       // ---------- Photorealistic Multi-Layer Waterfalls, Frozen Icefalls & Spray Systems ----------
@@ -5292,8 +5345,8 @@
               flowerMesh.setMatrixAt(fIdx++, dLily.matrix);
             }
           }
-          worldGroup.add(padMesh);
-          worldGroup.add(flowerMesh);
+          addScenery(padMesh);
+          addScenery(flowerMesh);
         } else if (locId === 'desert') {
           // 3. Пустыня: Two Sculpted Red-Sandstone Natural Rock Arches spanning OVER the highway + Monument Mesas!
           const redRockMat = new THREE.MeshStandardMaterial({
@@ -5746,7 +5799,8 @@
           }
           lampPosts.instanceMatrix.needsUpdate = true;
           lampHeads.instanceMatrix.needsUpdate = true;
-          worldGroup.add(lampPosts, lampHeads);
+          addScenery(lampPosts);
+          addScenery(lampHeads);
         }
 
         // Start / Finish Arch at s = 0 (present on every location!)
@@ -6113,6 +6167,109 @@
         return mergeSimpleGeos(parts);
       }
 
+      // Split large species batches by distance. All meshes of one tree share a
+      // transform and switch together. Reuse typed arrays and avoid scene churn.
+      const treeBatches = [];
+      // Preserve every transform, including distant scenery. Give large static
+      // batches smaller bounds so Three can reject sectors outside each view.
+      function addScenery(mesh) {
+        if (!phoneRenderer || mesh.count < 90) {
+          worldGroup.add(mesh);
+          return;
+        }
+        const tiles=new Map(), matrix=new THREE.Matrix4(), tint=new THREE.Color();
+        for (let i=0;i<mesh.count;i++) {
+          const a=mesh.instanceMatrix.array, j=i*16;
+          const key=Math.floor(a[j+12]/240)+','+Math.floor(a[j+14]/240);
+          if (!tiles.has(key)) tiles.set(key,[]);
+          tiles.get(key).push(i);
+        }
+        let total=0;
+        for (const indices of tiles.values()) {
+          const tile=new THREE.InstancedMesh(mesh.geometry,mesh.material,indices.length);
+          tile.castShadow=mesh.castShadow;
+          tile.receiveShadow=mesh.receiveShadow;
+          for (let i=0;i<indices.length;i++) {
+            mesh.getMatrixAt(indices[i],matrix);
+            tile.setMatrixAt(i,matrix);
+            if (mesh.instanceColor) {
+              mesh.getColorAt(indices[i],tint);
+              tile.setColorAt(i,tint);
+            }
+          }
+          total+=tile.count;
+          tile.computeBoundingSphere();
+          worldGroup.add(tile);
+        }
+        console.assert(total===mesh.count, 'Scenery count mismatch');
+        mesh.dispose();
+      }
+      const lastTreeCenter = new THREE.Vector3(Infinity, Infinity, Infinity);
+      function addTreeBatch(parts, tint, conifer) {
+        const [trunks, crowns] = parts;
+        const count = trunks.count;
+        const matrices = trunks.instanceMatrix.array.slice();
+        const colors = crowns.instanceColor.array.slice();
+        const proxy = cachedTex('geo_simple_cone', buildSimpleConeTreeGeos);
+        const farTrunk = new THREE.InstancedMesh(conifer ? proxy.trunkGeo :
+          new THREE.CylinderGeometry(.16,.29,7,5,1,true).translate(0,3.5,0), trunks.material, count);
+        const farCrown = new THREE.InstancedMesh(conifer ? proxy.canopyGeo :
+          new THREE.IcosahedronGeometry(3.65,0).translate(0,7.8,0),
+          new THREE.MeshLambertMaterial({flatShading:true}), count);
+        const farColors = new Float32Array(count*3);
+        const color = new THREE.Color();
+        for (let i=0;i<count;i++) color.setHex(tint[i%tint.length]).toArray(farColors, i*3);
+        farCrown.setColorAt(0,color);
+        const far = [farTrunk,farCrown];
+        for (const mesh of [...parts,...far]) {
+          mesh.frustumCulled = false;
+          mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+          if (mesh.instanceColor) mesh.instanceColor.setUsage(THREE.DynamicDrawUsage);
+          mesh.count = 0;
+          worldGroup.add(mesh);
+        }
+        // Render the forest floor shadow using the inner crown on pines.
+        if (conifer) crowns.castShadow = false;
+        treeBatches.push({parts,far,matrices,colors,farColors,count,near:new Uint8Array(count)});
+      }
+      function updateTreeDetail() {
+        if (!treeBatches.length || lastTreeCenter.distanceToSquared(camera.position)<16) return;
+        lastTreeCenter.copy(camera.position);
+        const radius = state.ultraGfx && !skipBloom ? 148 : 100;
+        const limit = (radius+12)**2;
+        for (const batch of treeBatches) {
+          const {matrices,colors,farColors,parts,far,near,count} = batch;
+          let n=0,f=0;
+          for (let i=0;i<count;i++) {
+            const j=i*16;
+            const dx=matrices[j+12]-camera.position.x, dz=matrices[j+14]-camera.position.z;
+            const d2=dx*dx+dz*dz;
+            const close = d2 < (near[i] ? limit : radius*radius);
+            near[i]=close?1:0;
+            const group=close?parts:far;
+            const index=close?n++:f++;
+            const src=close?colors:farColors;
+            for (const mesh of group) {
+              const out=mesh.instanceMatrix.array;
+              for (let k=0;k<16;k++) out[index*16+k]=matrices[j+k];
+              if (mesh.instanceColor) {
+                const c=mesh.instanceColor.array;
+                for(let k=0;k<3;k++) c[index*3+k]=src[i*3+k];
+              }
+            }
+          }
+          for(const group of [parts,far]) for(const mesh of group) {
+            mesh.count=group===parts?n:f;
+            mesh.visible=mesh.count>0;
+            for(const attr of [mesh.instanceMatrix,mesh.instanceColor]) if(attr && mesh.count) {
+              attr.clearUpdateRanges();
+              attr.addUpdateRange(0,mesh.count*attr.itemSize);
+              attr.needsUpdate=true;
+            }
+          }
+        }
+      }
+
       function buildNatureProps() {
         const locId = activeLocId;
         const rng = mulberry32(2025 + locId.charCodeAt(0) * 31);
@@ -6328,9 +6485,13 @@
             crowns.setColorAt(i, col);
           }
           crowns.instanceColor.needsUpdate = true;
-          worldGroup.add(trunks);
+          if (phoneRenderer && simpleTint && barkKey !== 'palm') {
+            addTreeBatch([trunks,crowns,coreMesh,mossMesh].filter(Boolean), simpleTint, !!geos.coreGeo);
+            return;
+          }
+          addScenery(trunks);
           if (coreMesh) worldGroup.add(coreMesh);
-          worldGroup.add(crowns);
+          addScenery(crowns);
           if (mossMesh) worldGroup.add(mossMesh);
         }
 
@@ -6389,8 +6550,8 @@
               stalks.setMatrixAt(i, dummy.matrix);
               heads.setMatrixAt(i, dummy.matrix);
             }
-            worldGroup.add(stalks);
-            worldGroup.add(heads);
+            addScenery(stalks);
+            addScenery(heads);
           }
         } else if (locId === 'desert') {
           // Sculpted Ribbed Multi-Arm Desert Saguaro Cacti!
@@ -6414,7 +6575,7 @@
               dummy.updateMatrix();
               cactiMesh.setMatrixAt(i, dummy.matrix);
             }
-            worldGroup.add(cactiMesh);
+            addScenery(cactiMesh);
           }
         } else if (locId === 'snow') {
           // Heavy Snow-Laden Frosted Alpine Botanical Firs!
@@ -6442,7 +6603,7 @@
               dummy.updateMatrix();
               spireMesh.setMatrixAt(i, dummy.matrix);
             }
-            worldGroup.add(spireMesh);
+            addScenery(spireMesh);
           }
         } else if (locId === 'autumn') {
           // Blazing Crimson, Amber, and Golden Autumn Maple & Ginkgo Forest!
@@ -6500,8 +6661,8 @@
             poles.setMatrixAt(i, dummy.matrix);
             bulbs.setMatrixAt(i, dummy.matrix);
           }
-          worldGroup.add(poles);
-          worldGroup.add(bulbs);
+          addScenery(poles);
+          addScenery(bulbs);
         }
 
         // Lush Undergrowth Shrubs / Desert Sagebrush / Snow Drifts along roadsides
@@ -6526,7 +6687,7 @@
             }
           }
           if (bushData.length) {
-            const bushGeo = new THREE.DodecahedronGeometry(0.75, 1);
+            const bushGeo = new THREE.DodecahedronGeometry(0.75, phoneRenderer ? 0 : 1);
             const bPos = bushGeo.attributes.position;
             for (let i = 0; i < bPos.count; i++) {
               const s = 0.8 + (i % 5) * 0.08;
@@ -6554,7 +6715,7 @@
               bushMesh.setColorAt(i, bCol);
             }
             bushMesh.instanceColor.needsUpdate = true;
-            worldGroup.add(bushMesh);
+            addScenery(bushMesh);
           }
         }
 
@@ -6570,7 +6731,7 @@
           }
         }
         if (rockData.length) {
-          const rockGeo = new THREE.DodecahedronGeometry(1.0, 2);
+          const rockGeo = new THREE.DodecahedronGeometry(1.0, phoneRenderer ? 1 : 2);
           const pos = rockGeo.attributes.position;
           const rRng = mulberry32(99);
           for (let i = 0; i < pos.count; i++) {
@@ -6600,7 +6761,7 @@
             dummy.updateMatrix();
             rockMesh.setMatrixAt(i, dummy.matrix);
           }
-          worldGroup.add(rockMesh);
+          addScenery(rockMesh);
         }
 
         // Instanced Guard Posts + Connected Rail Beams (or Whitewashed Stone Coastal Seawall!)
@@ -6617,7 +6778,7 @@
             dummy.updateMatrix();
             postMesh.setMatrixAt(i, dummy.matrix);
           }
-          worldGroup.add(postMesh);
+          addScenery(postMesh);
 
           const railPairs = [];
           for (let i = 0; i < postData.length - 1; i++) {
@@ -6640,7 +6801,7 @@
               dummy.updateMatrix();
               railMesh.setMatrixAt(i, dummy.matrix);
             }
-            worldGroup.add(railMesh);
+            addScenery(railMesh);
           }
         }
 
@@ -7228,6 +7389,22 @@
         };
       }
 
+      // A soft contact decal follows the bike instead of the cached landscape pass.
+      function addBikeContactShadow(root) {
+        const geometry = new THREE.PlaneGeometry(1.65, 3.40);
+        geometry.rotateX(-Math.PI / 2);
+        const decal = new THREE.Mesh(geometry, new THREE.MeshBasicMaterial({
+          map: contactShadowTex, transparent: true, opacity: 0.9, depthWrite: false,
+        }));
+        decal.position.y = 0.05;
+        root.add(decal);
+        return decal;
+      }
+
+      function disableCachedVehicleCast(root) {
+        root.traverse(node => { node.castShadow = false; });
+      }
+
       function buildMotorcycle(type, paintHex, isPlayer) {
         const spec = VEHICLE_SPECS[type], sporty = type === 'superbike';
         const isSimple = activeGfxQuality === 'simple';
@@ -7342,8 +7519,10 @@
         const flame = new THREE.ConeGeometry(0.09,0.48,8); flame.rotateX(Math.PI/2);
         const nitroFlames = [part(flame,nitroFlameMat,0.22,sporty ? 0.66 : 0.85,1.15)];
         nitroFlames[0].castShadow = false;
+        const mobileContactShadow = phoneRenderer && !isSimple ? addBikeContactShadow(root) : null;
+        if (mobileContactShadow) disableCachedVehicleCast(root);
         return {type,spec,root,chassis,wheels,paintMat,headlightMat,taillightMat,spotLights,frontBounceLight,
-          beamMaterials:[bm],headHaloSprites:[head],tailHaloSprites:[tail],nitroFlames,nitroFlameMat,isSimple};
+          beamMaterials:[bm],headHaloSprites:[head],tailHaloSprites:[tail],nitroFlames,nitroFlameMat,isSimple,mobileContactShadow};
       }
 
       function buildVehicle(type, paintHex, isPlayer = false) {
@@ -7364,7 +7543,7 @@
           new THREE.MeshBasicMaterial({
             map: contactShadowTex,
             transparent: true,
-            opacity: 0.80,
+            opacity: phoneRenderer ? 0.94 : 0.80,
             depthWrite: false,
           })
         );
@@ -8098,6 +8277,7 @@
           wheels.push({ steerPivot, spinGroup, front: wp.front });
         }
 
+        if (phoneRenderer) disableCachedVehicleCast(root);
         return {
           type,
           spec,
@@ -8120,6 +8300,7 @@
           tailHaloSprites,
           nitroFlames,
           nitroFlameMat,
+          mobileContactShadow: phoneRenderer ? shadowQuad : null,
         };
       }
 
@@ -8153,6 +8334,24 @@
       }
 
       function clearWorldGroup() {
+        valleyBed?.dispose();
+        valleyBed=null;
+        surfaceWater=null;
+        treeBatches.length = 0;
+        lastTreeCenter.set(Infinity,Infinity,Infinity);
+        // Release per-level GPU buffers. Shared textures stay in the texture cache.
+        const released = new Set();
+        function release(resource) {
+          if (!resource || released.has(resource)) return;
+          released.add(resource);
+          resource.dispose?.();
+        }
+        worldGroup.traverse(obj => {
+          if (obj.isInstancedMesh) release(obj);
+          release(obj.geometry);
+          if (Array.isArray(obj.material)) obj.material.forEach(release);
+          else release(obj.material);
+        });
         while (worldGroup.children.length > 0) {
           const child = worldGroup.children[0];
           worldGroup.remove(child);
@@ -8172,6 +8371,8 @@
       }
 
       function buildWorldForLocation(locId) {
+        lastPhoneShadowAt = -Infinity;
+        lastPhoneMinimapAt = -Infinity;
         clearWorldGroup();
         rebuildTrackForLocation(locId);
         buildRoadMesh();
@@ -8313,7 +8514,7 @@
             }
           }
           if (this.master && this.ctx) {
-            this.master.gain.setTargetAtTime(on ? 0.34 : 0, this.ctx.currentTime, 0.06);
+            this.master.gain.setTargetAtTime(on ? 0.34 * profile.volume / 100 : 0, this.ctx.currentTime, 0.06);
           }
           btnAudio.textContent = on ? '🔊 Звук' : '🔇 Звук';
           btnAudio.classList.toggle('active', on);
@@ -8455,8 +8656,8 @@
         weather: 'day',
         vehicleType: 'jeep',
         playerColor: '#d97724',
-        gfxQuality: 'ultra', // 'simple' | 'medium' | 'ultra'
-        ultraGfx: true,
+        gfxQuality: 'medium', // 'simple' | 'medium' | 'ultra'
+        ultraGfx: false,
         mobileCtrlMode: 'buttons', // 'buttons' | 'slider' | 'tilt'
         autoGas: false,
         camMode: 0,
@@ -8710,6 +8911,8 @@
       }
 
       function applyWeather(key) {
+        lastPhoneShadowAt = -Infinity;
+        lastPhoneShadowAt = -Infinity;
         state.weather = key;
         const p = WEATHER_PRESETS[key];
         const isDark = key === 'night' || key === 'storm';
@@ -8839,7 +9042,36 @@
         v.mesh.root.rotation.set(0, v.yaw, 0);
       }
 
+      const startTip = document.getElementById('start-tip');
+      startTip.addEventListener('animationend', () => { startTip.hidden = true; });
+
       function resetRace(startImmediately = false) {
+        if (skipBloom && state.ultraGfx) renderer.setPixelRatio(ultraPixelRatio());
+        skipBloom=false;
+        budgetFrames=slowFrames=0;
+        lastTreeCenter.set(Infinity,Infinity,Infinity);
+        startTip.hidden = !startImmediately || profile.played || !touchPad.classList.contains('visible');
+        paused = false;
+        pausePanel.hidden = true;
+        lives = 3;
+        updateLives();
+        state.bestLap = Infinity;
+        bestLapLabel.textContent = 'Лучший круг: —';
+        btnLocation.hidden = career;
+        btnDifficulty.hidden = career;
+        if (career) {
+          state.gridSize = 4;
+          setDifficulty(careerDifficulty(), false);
+        }
+        if (!startImmediately && sound.ctx) sound.ctx.suspend().catch(() => {});
+        if (startImmediately) {
+          profile.played = true;
+          sound.setEnabled(profile.audio);
+        }
+        saveProfile();
+        clearControls();
+        player.nitroActive = false;
+        setRaceDrawerOpen(false);
         resetOrbit();
         reconcileRaceGrid();
         setLights(state.lightsOn);
@@ -8913,9 +9145,65 @@
           startModal.hidden = false;
           countdownEl.classList.remove('show');
         }
+        syncMusic();
       }
 
       // ---------- Input Handling ----------
+      const storageKey = 'mountain-race-v1';
+      let saved = {};
+      try { saved = JSON.parse(localStorage.getItem(storageKey)) || {}; } catch {}
+      const profile = {
+        stars: {}, records: {}, audio: true, music: true, soundtrack: 0, vibration: true, volume: 75,
+        autoQuality: false, gfxQuality: 'medium', played: false, careerTrack: 'cliff', ...saved
+      };
+      let restoring = true;
+      let career = true;
+      let lives = 3;
+      let paused = false;
+      let background = false;
+      const pausePanel = document.getElementById('pause-panel');
+      const lifeDisplay = document.getElementById('lives');
+      const unlockCost = { sportscar: 10, superbike: 20 };
+      const starTotal = () => LOCATION_ORDER.reduce((sum,id) => sum + (profile.stars[id] || 0), 0);
+      const trackOpen = id => !career || id === LOCATION_ORDER[0] || !!profile.stars[LOCATION_ORDER[LOCATION_ORDER.indexOf(id)-1]];
+      const vehicleOpen = id => !career || (unlockCost[id] || 0) <= starTotal();
+      function careerDifficulty() {
+        const index = LOCATION_ORDER.indexOf(activeLocId);
+        return index < 3 ? 'easy' : index < 6 ? 'medium' : 'hard';
+      }
+      function saveProfile() {
+        if (restoring) return;
+        if (career && state.phase !== 'finished') profile.careerTrack = activeLocId;
+        profile.mode = career ? 'career' : state.mode;
+        profile.location = activeLocId;
+        for (const key of ['vehicleType','playerColor','gridSize','weather','gfxQuality','direction','autoGas','mobileCtrlMode','camMode']) {
+          profile[key] = state[key];
+        }
+        if (!career) {
+          profile.difficulty = state.difficulty;
+          profile.raceGrid = state.gridSize;
+        }
+        try { localStorage.setItem(storageKey, JSON.stringify(profile)); } catch {}
+      }
+      function updateLives() {
+        lifeDisplay.hidden = !career || !activeLoc.hasAbyss;
+        lifeDisplay.textContent = '♥'.repeat(lives) + '♡'.repeat(3-lives);
+      }
+      function changeMode(mode) {
+        career = mode === 'career';
+        state.mode = career ? 'race' : mode;
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('selected', b.dataset.mode === mode));
+        if (!vehicleOpen(state.vehicleType)) setPlayerVehicle('jeep', false);
+        if (!career) {
+          setDifficulty(profile.difficulty || 'medium', false);
+          state.gridSize = profile.raceGrid || 4;
+        }
+        const target = career ? profile.careerTrack : activeLocId;
+        if (target !== activeLocId) setLocation(target);
+        else resetRace(false);
+        refreshLauncher();
+      }
+
       const keys = {
         gas: false,
         brake: false,
@@ -8928,7 +9216,16 @@
       };
 
       const onKeyDown = (e) => {
-        if (e.code === 'KeyW' || e.code === 'ArrowUp') keys.gas = true;
+        if (e.code === 'Escape' && !document.querySelector('dialog[open]')) {
+          window.gameBack();
+          return;
+        }
+        if (paused || document.querySelector('dialog[open]')) return;
+        if (e.target?.closest?.('.launcher')) return;
+        if (e.code === 'KeyW' || e.code === 'ArrowUp') {
+          keys.gas = true;
+          if (!e.repeat) scheduleRaceDrawerClose();
+        }
         if (e.code === 'KeyS' || e.code === 'ArrowDown') keys.brake = true;
         if (e.code === 'KeyA' || e.code === 'ArrowLeft') keys.left = true;
         if (e.code === 'KeyD' || e.code === 'ArrowRight') keys.right = true;
@@ -8941,9 +9238,9 @@
         if (!e.repeat) {
           if (e.code === 'KeyC') cycleCam();
           if (e.code === 'KeyH') setLights(!state.lightsOn);
-          if (e.code === 'KeyM') sound.setEnabled(!sound.enabled);
-          if (e.code === 'KeyL') cycleLocation();
-          if (e.code === 'KeyR' && state.phase === 'racing') recoverPlayerToRoad(false);
+          if (e.code === 'KeyM') btnAudio.click();
+          if (e.code === 'KeyL' && state.phase !== 'finished') cycleLocation();
+          if (e.code === 'KeyR' && state.phase === 'racing' && !player.falling) recoverPlayerToRoad(true);
           if (state.mode === 'cruise' && state.phase === 'racing') {
             if (e.code === 'KeyV') cyclePlayerVehicle();
             if (e.code === 'Digit1') setPlayerVehicle('jeep', true);
@@ -8956,8 +9253,7 @@
             if (e.code === 'Digit8') setPlayerVehicle('superbike', true);
             if (e.code === 'KeyB') setDirection(-state.direction, true);
           }
-          if (e.code === 'Enter' && state.phase === 'menu') {
-            sound.setEnabled(true);
+          if (e.code === 'Enter' && state.phase === 'menu' && e.target === document.body) {
             resetRace(true);
           }
         }
@@ -8979,7 +9275,7 @@
       const btnMobileDrawer = document.getElementById('btn-mobile-drawer');
       const btnMobileCam = document.getElementById('btn-mobile-cam');
       const orbitCanvas = renderer.domElement;
-      const orbit = {active:false, pointer:null, prevX:0, prevY:0, startX:0, startY:0, azimuth:0, elevation:0.26};
+      const orbit = {active:false, pointer:null, prevX:0, prevY:0, startX:0, startY:0, azimuth:0, elevation:0.26, gasSince:null, recenter:null};
 
       function syncCameraButtons() {
         const label = orbit.active ? 'Вернуть камеру за машину' : 'Сменить камеру';
@@ -9002,6 +9298,7 @@
 
       function resetOrbit() {
         stopOrbitPointer();
+        orbit.gasSince = orbit.recenter = null;
         if (!orbit.active) return false;
         orbit.active = false;
         orbit.azimuth = 0;
@@ -9015,6 +9312,7 @@
         if (state.phase !== 'racing' || player.falling || orbit.pointer !== null) return;
         if (e.pointerType === 'mouse' && e.button !== 0) return;
         // Only the canvas receives these listeners. Steering, pedals and menus occupy separate layers.
+        orbit.gasSince = orbit.recenter = null;
         orbit.pointer = e.pointerId;
         orbit.startX = orbit.prevX = e.clientX;
         orbit.startY = orbit.prevY = e.clientY;
@@ -9138,19 +9436,78 @@
       window.addEventListener('deviceorientation', onDeviceOrientation);
 
       // 4) Right-hand Ergonomic Pedals (Gas, Brake, Drift, Nitro)
-      const touchMap = { gas: 'gas', brake: 'brake', nitro: 'nitro', drift: 'drift' };
-      document.querySelectorAll('.touch-pedals .touch-btn').forEach((btn) => {
-        const k = touchMap[btn.dataset.key];
-        if (!k) return;
-        const setPressed = (down) => {
-          keys[k] = down;
-          btn.classList.toggle('pressed', down);
-        };
-        btn.addEventListener('pointerdown', (e) => { e.preventDefault(); setPressed(true); });
-        btn.addEventListener('pointerup', () => setPressed(false));
-        btn.addEventListener('pointercancel', () => setPressed(false));
-        btn.addEventListener('pointerleave', () => setPressed(false));
+      const pedals = document.querySelector('.touch-pedals');
+      const pedalButtons = [...pedals.querySelectorAll('[data-key]')];
+      const touches = new Map();
+      const touch = { gas: false, brake: false, drift: false, nitro: false };
+
+      function syncPedals() {
+        const actions = new Set(touches.values());
+        touch.brake = actions.has('brake');
+        touch.drift = !touch.brake && actions.has('drift');
+        touch.nitro = !touch.brake && !touch.drift && actions.has('nitro');
+        touch.gas = !touch.brake && (actions.has('gas') || touch.drift || touch.nitro);
+        for (const button of pedalButtons) {
+          button.classList.toggle('pressed', touch[button.dataset.key]);
+        }
+      }
+
+      function clearControls() {
+        touches.clear();
+        syncPedals();
+        releaseSlideSteer();
+        releaseSliderSteer();
+        keys.gas = keys.brake = keys.drift = keys.nitro = false;
+      }
+
+      pedals.addEventListener('pointerdown', (event) => {
+        const button = event.target.closest('[data-key]');
+        if (!button) return;
+        event.preventDefault();
+        pedals.setPointerCapture(event.pointerId);
+        if (button.dataset.key !== 'brake') scheduleRaceDrawerClose();
+        touches.set(event.pointerId, button.dataset.key);
+        syncPedals();
       });
+
+      // Keep throttle through gaps. A diagonal path may cross the brake on its way to drift.
+      const driftButton = pedals.querySelector('[data-key="drift"]');
+      const nitroButton = pedals.querySelector('[data-key="nitro"]');
+      pedals.addEventListener('pointermove', (event) => {
+        const previous = touches.get(event.pointerId);
+        if (!previous || previous === 'brake') return;
+        const drift = driftButton.getBoundingClientRect();
+        const nitro = nitroButton.getBoundingClientRect();
+        const gas = tbtnGas.getBoundingClientRect();
+        const split = (drift.right + nitro.left) / 2;
+        const boundary = (nitro.bottom + gas.top) / 2;
+        const margin = 6;
+        let action = previous;
+        if (event.clientY >= boundary + margin || event.clientX < drift.left - 20) {
+          action = 'gas';
+        } else if (event.clientY <= boundary - margin || previous !== 'gas') {
+          if (event.clientX < split - margin) action = 'drift';
+          else if (event.clientX > split + margin) action = 'nitro';
+        }
+        if (action !== previous) {
+          touches.set(event.pointerId, action);
+          syncPedals();
+        }
+      });
+
+      function releasePedal(event) {
+        if (touches.delete(event.pointerId)) syncPedals();
+      }
+      pedals.addEventListener('pointerup', releasePedal);
+      pedals.addEventListener('pointercancel', releasePedal);
+      pedals.addEventListener('lostpointercapture', releasePedal);
+      window.addEventListener('blur', clearControls);
+
+
+      function throttleInput() {
+        if (keys.brake || touch.brake) return -1;
+        return keys.gas || touch.gas || (state.autoGas && state.phase === 'racing') ? 1 : 0;
+      }
 
       function setMobileCtrlMode(mode, notify = false) {
         if (!MOBILE_CTRL_LABELS[mode]) return;
@@ -9180,11 +9537,32 @@
         if (notify) showInfoToast(state.autoGas ? '⚡ Автогаз включён (как в Real Racing 3)' : '⚡ Автогаз выключен');
       }
 
+      let raceDrawerTimer = null;
+      function cancelRaceDrawerClose() {
+        if (raceDrawerTimer !== null) clearTimeout(raceDrawerTimer);
+        raceDrawerTimer = null;
+      }
+
+      function setRaceDrawerOpen(open) {
+        cancelRaceDrawerClose();
+        toolbarEl?.classList.toggle('mobile-open', open);
+        btnMobileDrawer?.classList.toggle('active', open);
+        btnMobileDrawer?.setAttribute('aria-expanded', String(open));
+      }
+
+      function scheduleRaceDrawerClose() {
+        if (state.phase !== 'racing' || !toolbarEl?.classList.contains('mobile-open') || raceDrawerTimer !== null) return;
+        raceDrawerTimer = setTimeout(() => {
+          raceDrawerTimer = null;
+          if (state.phase === 'racing') setRaceDrawerOpen(false);
+        }, 1000);
+      }
+
       if (btnMobileDrawer && toolbarEl) {
-        btnMobileDrawer.addEventListener('click', () => {
-          const open = toolbarEl.classList.toggle('mobile-open');
-          btnMobileDrawer.classList.toggle('active', open);
-        });
+        btnMobileDrawer.setAttribute('aria-expanded', 'false');
+        btnMobileDrawer.addEventListener('click', () => setRaceDrawerOpen(!toolbarEl.classList.contains('mobile-open')));
+        toolbarEl.addEventListener('pointerdown', cancelRaceDrawerClose);
+        toolbarEl.addEventListener('keydown', cancelRaceDrawerClose);
       }
       if (btnMobileCam) btnMobileCam.addEventListener('click', () => cycleCam());
       if (btnCtrlMode) {
@@ -9196,7 +9574,7 @@
       if (btnAutoGas) btnAutoGas.addEventListener('click', () => setAutoGas(!state.autoGas, true));
 
       const isCoarseMobile = ('ontouchstart' in window) || (window.matchMedia && window.matchMedia('(pointer: coarse)').matches) || window.innerWidth <= 900;
-      if (isCoarseMobile && window.innerWidth <= 960) {
+      if (isCoarseMobile) {
         touchPad.classList.add('visible');
         btnTouch.classList.add('active');
       }
@@ -9228,22 +9606,22 @@
       }
 
       // UI Modal & Toolbar Listeners
-      function setLocation(locId, notify = false) {
-        if (!LOCATIONS[locId]) return;
+      function setLocation(locId, notify = false, startNext = false) {
+        if (!LOCATIONS[locId] || !trackOpen(locId)) return;
         const wasRacing = state.phase === 'racing' || state.phase === 'countdown';
+        if (locId !== activeLocId) {
+          state.bestLap = Infinity;
+          bestLapLabel.textContent = 'Лучший круг: —';
+        }
         buildWorldForLocation(locId);
         // Automatically engage atmospheric midnight lighting for Neon Metropolis (user can still override weather!)
         const weatherToApply = locId === 'neon' && state.weather === 'day' ? 'night' : state.weather;
         applyWeather(weatherToApply);
         if (btnLocation) btnLocation.textContent = activeLoc.btnLabel;
-        const menuTitle = document.getElementById('menu-title');
-        const menuSub = document.getElementById('menu-sub');
-        if (menuTitle) menuTitle.textContent = activeLoc.title;
-        if (menuSub) menuSub.textContent = activeLoc.sub;
         document.querySelectorAll('#location-select .loc-btn').forEach((x) => {
           x.classList.toggle('selected', x.dataset.location === locId);
         });
-        resetRace(wasRacing);
+        resetRace(wasRacing || startNext);
         if (notify) {
           sound.beep(620, 0.09);
           showInfoToast(`${activeLoc.btnLabel} — ${activeLoc.title}`);
@@ -9251,6 +9629,7 @@
       }
 
       function cycleLocation() {
+        if (career) return;
         const nextIdx = (LOCATION_ORDER.indexOf(activeLocId) + 1) % LOCATION_ORDER.length;
         setLocation(LOCATION_ORDER[nextIdx], true);
       }
@@ -9260,14 +9639,8 @@
       });
       if (btnLocation) btnLocation.addEventListener('click', () => cycleLocation());
 
-      document.querySelectorAll('#mode-select .seg-btn').forEach((b) => {
-        b.addEventListener('click', () => {
-          state.mode = b.dataset.mode;
-          document.querySelectorAll('#mode-select .seg-btn').forEach((x) => x.classList.toggle('selected', x === b));
-        });
-      });
-      document.getElementById('mode-select').addEventListener('click', (e) => {
-        if (e.target.closest('[data-mode]')) resetRace(false);
+      document.querySelectorAll('#mode-select .seg-btn').forEach(button => {
+        button.addEventListener('click', () => changeMode(button.dataset.mode));
       });
       document.querySelectorAll('#race-grid-select .seg-btn').forEach((b) => {
         b.addEventListener('click', () => {
@@ -9284,7 +9657,10 @@
         b.addEventListener('click', () => setPlayerVehicle(b.dataset.vehicle));
       });
       document.querySelectorAll('#gfx-select .seg-btn').forEach((b) => {
-        b.addEventListener('click', () => setGraphicsMode(b.dataset.gfx, false));
+        b.addEventListener('click', () => {
+          profile.autoQuality = false;
+          setGraphicsMode(b.dataset.gfx, false);
+        });
       });
       document.querySelectorAll('#weather-select .seg-btn').forEach((b) => {
         b.addEventListener('click', () => applyWeather(b.dataset.weather));
@@ -9297,6 +9673,132 @@
         });
       });
 
+      // The launcher shares the original option controls, keeping all game setters intact.
+      const launcher = document.querySelector('#start-modal .launcher');
+      const launchBindings = [
+        ['mode-select','Режим','mode'], ['race-grid-select','Участники (с тобой)','grid'],
+        ['difficulty-select','Сложность','difficulty'], ['direction-select','Направление','dir'],
+        ['gfx-select','Графика','gfx'], ['weather-select','Погода и освещение','weather']
+      ].map(([id,label,key]) => {
+        const container = document.getElementById(id);
+        const row = document.createElement('label');
+        const text = document.createElement('span');
+        text.textContent = label;
+        const select = document.createElement('select');
+        const options = Array.from(container.querySelectorAll('button'));
+        for (const button of options) {
+          const option = document.createElement('option');
+          option.value = button.dataset[key];
+          option.textContent = button.textContent.trim();
+          select.append(option);
+        }
+        row.append(text, select);
+        container.closest('.launcher-sheet').querySelector('.launcher-fields').append(row);
+        container.closest('.option-group').style.display = 'none';
+        select.addEventListener('change', () => options.find(b => b.dataset[key] === select.value)?.click());
+        return {key, row, select, options};
+      });
+
+      const vehicleShapes = {
+        jeep:'M4 28 7 19 14 18 18 8H39L45 18 53 21 55 31H4Z',
+        sedan:'M4 27 9 23 19 21 26 13H40L47 21 54 24 56 31H4Z',
+        crossover:'M4 26 10 21 21 12H40L48 19 54 22 56 31H4Z',
+        sportscar:'M3 29 8 24 20 21 29 15H39L47 22 55 25 57 31H3Z',
+        pickup:'M3 20H19L24 10H38L44 20 53 22 56 31H3Z',
+        rally:'M4 25 7 15 13 12H32L44 19 52 21 55 31H4Z',
+        enduro:'M10 28 21 13 31 16 39 15 48 28 39 27 33 21 22 26Z',
+        superbike:'M9 29 16 20 27 21 38 14 48 16 52 27 41 28 34 26 21 29Z'
+      };
+      function launcherVehicleIcon(holder,id,color) {
+        const path = vehicleShapes[id] || vehicleShapes.jeep;
+        holder.innerHTML = '<svg aria-hidden="true" focusable="false" viewBox="0 0 60 39"><path fill="currentColor" stroke="#f4f7ff" stroke-width="1" d="'+path+'"/><g fill="#071325" stroke="#aabbd0" stroke-width="1.5"><circle cx="13" cy="31" r="6"/><circle cx="47" cy="31" r="6"/></g></svg>';
+        holder.style.color = color || '';
+      }
+      const garageTiles = Array.from(launcher.querySelectorAll('#vehicle-select [data-vehicle]'));
+      for (const button of garageTiles) {
+        const text = document.createElement('span');
+        text.textContent = button.textContent.trim().replace(/^\S+\s+/, '');
+        const car = document.createElement('span');
+        car.className = 'launcher-car';
+        launcherVehicleIcon(car,button.dataset.vehicle);
+        button.replaceChildren(car,text);
+      }
+      const dockVehicle = launcher.querySelector('#launcher-vehicle-icon');
+      const dockTrack = launcher.querySelector('#launcher-track-icon');
+      const careerNote = document.createElement('p');
+      careerNote.id = 'career-note';
+      document.querySelector('#launcher-race .launcher-sheet-body').append(careerNote);
+      const levelButtons = [...launcher.querySelectorAll('[data-location]')];
+      for (const button of [...levelButtons, ...garageTiles]) {
+        const badge = document.createElement('small');
+        badge.className = 'award';
+        button.append(badge);
+      }
+      function refreshLauncher() {
+        const total = starTotal();
+        const level = LOCATION_ORDER.indexOf(activeLocId) + 1;
+        launcher.querySelector('.launcher-kicker').textContent = career
+          ? `Карьера · Этап ${level}/10 · ${total}/30 ★ · ${DIFFICULTY_PRESETS[careerDifficulty()].label}`
+          : state.mode === 'race' ? 'Быстрая гонка · 2 круга' : 'Свободная поездка';
+        btnStart.textContent = career && total ? 'Продолжить' : 'СТАРТ';
+        careerNote.textContent = career
+          ? 'Финиш открывает следующую трассу. За финиш — 1 ★, за призовое место — 2 ★, за победу — 3 ★. На трассах с обрывом даётся 3 жизни на заезд.'
+          : 'Все трассы и машины доступны. Число попыток не ограничено.';
+        for (const button of levelButtons) {
+          const id = button.dataset.location;
+          button.disabled = !trackOpen(id);
+          const stars = profile.stars[id] || 0;
+          const record = profile.records[id];
+          const rating = career ? '★'.repeat(stars) + '☆'.repeat(3-stars) : '';
+          button.querySelector('.award').textContent = button.disabled ? '🔒 Закрыто'
+            : [rating, record ? formatTime(record) : ''].filter(Boolean).join(' · ');
+        }
+        for (const button of garageTiles) {
+          const id = button.dataset.vehicle;
+          button.disabled = !vehicleOpen(id);
+          button.querySelector('.award').textContent = button.disabled ? '🔒 ' + unlockCost[id] + ' ★' : '';
+        }
+        for (const {key,row,select,options} of launchBindings) {
+          const selected = options.find(b => b.classList.contains('selected'));
+          if (selected) select.value = selected.dataset[key];
+          row.hidden = (key === 'grid' || key === 'difficulty') && (career || state.mode !== 'race');
+        }
+        const track = launcher.querySelector('#location-select .selected span');
+        const trackText = track?.textContent?.trim() || '🏔️ 1. Горный серпантин';
+        dockTrack.textContent = trackText.split(/\s/)[0];
+        launcher.querySelector('#launcher-track-value').textContent = trackText.replace(/^\S+\s+\d+\.\s+/, '');
+        const current = garageTiles.find(b => b.dataset.vehicle === state.vehicleType);
+        launcher.querySelector('#launcher-vehicle-value').textContent = current?.children[1]?.textContent || 'Джип 4×4';
+        for (const b of garageTiles) b.firstElementChild.style.color = b === current ? state.playerColor : '';
+        if (dockVehicle.dataset.id !== state.vehicleType) {
+          launcherVehicleIcon(dockVehicle,state.vehicleType,state.playerColor);
+          dockVehicle.dataset.id = state.vehicleType;
+        }
+        dockVehicle.style.color = state.playerColor;
+        launcher.querySelector('#launcher-mode-value').textContent = career ? 'Карьера' : state.mode === 'race' ? 'Быстрая гонка' : 'Свободная поездка';
+        launcher.querySelector('#launcher-setup-value').textContent = ({simple:'Простая',medium:'Средняя',ultra:'Ультра'})[state.gfxQuality] || 'Ультра';
+        launcher.querySelectorAll('#location-select button,#vehicle-select button,#color-select button').forEach(b => {
+          const pressed = String(b.classList.contains('selected'));
+          if (b.getAttribute('aria-pressed') !== pressed) b.setAttribute('aria-pressed',pressed);
+        });
+      }
+      launcher.querySelectorAll('[data-launch-sheet]').forEach(button => button.addEventListener('click', () => {
+        refreshLauncher();
+        const dialog = document.getElementById(button.dataset.launchSheet);
+        if (!dialog.open) dialog.showModal();
+      }));
+      launcher.querySelectorAll('.launcher-sheet').forEach(dialog => {
+        dialog.querySelector('.launcher-close').addEventListener('click', () => dialog.close());
+        dialog.addEventListener('click',(e) => {if (e.target === dialog) dialog.close();});
+      });
+      launcher.querySelector('#location-select').addEventListener('click',(e) => {
+        if (e.target.closest('[data-location]:not(:disabled)')) document.getElementById('launcher-tracks').close();
+      });
+      const launcherObserver = new MutationObserver(refreshLauncher);
+      launcherObserver.observe(launcher,{subtree:true,attributes:true,attributeFilter:['class']});
+      launcher.addEventListener('click',refreshLauncher);
+      refreshLauncher();
+
       function cycleCam() {
         if (resetOrbit()) return;
         state.camMode = (state.camMode + 1) % CAM_MODES.length;
@@ -9304,12 +9806,30 @@
       }
 
       btnStart.addEventListener('click', () => {
-        sound.setEnabled(true);
-        if (toolbarEl) toolbarEl.classList.remove('mobile-open');
-        if (btnMobileDrawer) btnMobileDrawer.classList.remove('active');
+        setRaceDrawerOpen(false);
         resetRace(true);
       });
-      btnAgain.addEventListener('click', () => resetRace(true));
+      function leaveResults(action) {
+        if (state.phase === 'finished') action();
+      }
+      btnAgain.addEventListener('click', () => leaveResults(() => resetRace(true)));
+      const nextTrackButton = document.getElementById('btn-next-track');
+      const nextTrack = () => LOCATION_ORDER[LOCATION_ORDER.indexOf(activeLocId) + 1];
+      function openRaceMenu() {
+        if (career && profile.careerTrack !== activeLocId) setLocation(profile.careerTrack);
+        else resetRace(false);
+        refreshLauncher();
+      }
+      document.getElementById('btn-finish-menu').addEventListener('click', () => leaveResults(openRaceMenu));
+      nextTrackButton.addEventListener('click', () => leaveResults(() => {
+        if (state.phase !== 'finished') return;
+        const id = nextTrack();
+        if (id && trackOpen(id)) setLocation(id, false, true);
+        else {
+          openRaceMenu();
+          document.getElementById('launcher-tracks').showModal();
+        }
+      }));
       btnVehicle.addEventListener('click', () => {
         if (state.mode === 'cruise' && state.phase === 'racing') cyclePlayerVehicle();
       });
@@ -9323,19 +9843,23 @@
         const prevWasSimple = activeGfxQuality === 'simple';
         const nowSimple = nextMode === 'simple';
 
+        lastTreeCenter.set(Infinity,Infinity,Infinity);
+        skipBloom=false;
+        budgetFrames=slowFrames=0;
         activeGfxQuality = nextMode;
         state.gfxQuality = nextMode;
         state.ultraGfx = nextMode === 'ultra';
 
         const w = stageEl.clientWidth || window.innerWidth;
         const h = stageEl.clientHeight || window.innerHeight;
-        const dpr = nextMode === 'ultra' ? Math.min(window.devicePixelRatio || 1, 2) : 1;
+        const dpr = nextMode === 'ultra' ? ultraPixelRatio() : 1;
         renderer.setPixelRatio(dpr);
         renderer.setSize(w, h);
         sunLight.castShadow = !nowSimple;
         if (renderer.shadowMap) {
-          renderer.shadowMap.autoUpdate = !nowSimple;
-          if (!nowSimple) renderer.shadowMap.needsUpdate = true;
+          renderer.shadowMap.autoUpdate = !nowSimple && !phoneRenderer;
+          renderer.shadowMap.needsUpdate = !nowSimple && !phoneRenderer;
+          lastPhoneShadowAt = -Infinity;
         }
         if (composer) {
           composer.setPixelRatio(dpr);
@@ -9377,19 +9901,24 @@
       if (btnGfx) {
         btnGfx.addEventListener('click', () => {
           const next = GFX_ORDER[(GFX_ORDER.indexOf(state.gfxQuality) + 1) % GFX_ORDER.length];
+          profile.autoQuality = false;
           setGraphicsMode(next, true);
         });
       }
       btnCam.addEventListener('click', cycleCam);
       btnLights.addEventListener('click', () => setLights(!state.lightsOn));
-      btnAudio.addEventListener('click', () => sound.setEnabled(!sound.enabled));
+      btnAudio.addEventListener('click', () => {
+        profile.audio = !profile.audio;
+        sound.setEnabled(profile.audio);
+        saveProfile();
+      });
       btnTouch.addEventListener('click', () => {
+        clearControls();
         const vis = touchPad.classList.toggle('visible');
         btnTouch.classList.toggle('active', vis);
       });
       btnMenu.addEventListener('click', () => {
-        if (toolbarEl) toolbarEl.classList.remove('mobile-open');
-        if (btnMobileDrawer) btnMobileDrawer.classList.remove('active');
+        setRaceDrawerOpen(false);
         resetRace(false);
       });
 
@@ -9409,9 +9938,15 @@
       }
 
       // ---------- Physics Update ----------
+      let lastImpact = -1000;
+      function impact() {
+        if (!profile.vibration || Math.abs(player.speed) < 5 || performance.now() - lastImpact < 500) return;
+        navigator.vibrate?.(30);
+        lastImpact = performance.now();
+      }
       function stepPlayer(dt) {
-        const autoThrottle = state.autoGas && !keys.brake && state.phase === 'racing';
-        const throttle = ((keys.gas || autoThrottle) ? 1 : 0) - (keys.brake ? 1 : 0);
+        const throttle = throttleInput();
+        const drifting = keys.drift || (touch.drift && throttle > 0);
         const digitalSteer = (keys.left ? 1 : 0) - (keys.right ? 1 : 0);
         const steerInput = digitalSteer !== 0 ? digitalSteer : (keys.analogActive ? keys.analogSteer : 0);
 
@@ -9428,6 +9963,11 @@
           player.mesh.root.position.copy(player.pos);
           player.mesh.root.rotation.set(player.pitch, player.yaw, player.roll);
           if (player.fallTimer > 1.45 || player.pos.y < -6) {
+            if (career && lives === 0) {
+              player.finishTime = state.raceTime;
+              finishRace(true);
+              return;
+            }
             recoverPlayerToRoad(true);
           }
           return;
@@ -9437,7 +9977,7 @@
         player.nearest = nearest;
         player.trackHint = nearest.idx;
 
-        const useNitro = keys.nitro && player.nitro > 3 && throttle >= 0;
+        const useNitro = (keys.nitro || touch.nitro) && player.nitro > 3 && throttle > 0;
         player.nitroActive = useNitro;
         if (useNitro) {
           player.nitro = Math.max(0, player.nitro - 26 * dt);
@@ -9479,15 +10019,15 @@
 
         const speedSign = player.speed >= -0.2 ? 1 : -1;
         const turnScale = Math.min(1, Math.abs(player.speed) / 6.5);
-        const driftMult = keys.drift ? (vSpec.bike ? 1.12 : 1.38) : 1.0;
+        const driftMult = drifting ? (vSpec.bike ? 1.12 : 1.38) : 1.0;
         const yawRate = player.steerAngle * vSpec.turn * turnScale * speedSign * driftMult;
         player.yaw += yawRate * dt;
 
         // Lateral slip velocity (scaled by biome surface grip: ice snow pass, muddy swamp, wet rain!)
         const wetMult = (isStorm ? 0.74 : 1.0) * activeLoc.gripMult * (vSpec.surfaceGrip?.[activeLocId] ?? 1);
-        const lateralImpulse = -yawRate * player.speed * (keys.drift ? 0.44 : (isStorm || activeLoc.gripMult < 0.8 ? 0.24 : 0.16));
+        const lateralImpulse = -yawRate * player.speed * (drifting ? 0.44 : (isStorm || activeLoc.gripMult < 0.8 ? 0.24 : 0.16));
         player.latVel += lateralImpulse * dt;
-        player.latVel *= Math.exp(-(keys.drift ? 2.1 : vSpec.grip) * wetMult * dt);
+        player.latVel *= Math.exp(-(drifting ? 2.1 : vSpec.grip) * wetMult * dt);
 
         // Move world XZ
         const fx = -Math.sin(player.yaw);
@@ -9514,6 +10054,7 @@
           player.pos.z += post.right.z * push;
           player.speed *= 0.90;
           player.latVel *= 0.2;
+          impact();
           sound.beep(115, 0.08);
         }
 
@@ -9525,6 +10066,7 @@
           player.pos.z += post.right.z * push;
           player.speed *= 0.88;
           player.latVel *= 0.2;
+          impact();
           sound.beep(140, 0.08);
         } else if (!hasOuterBarrier && !activeLoc.hasAbyss) {
           // Forest / Swamp / Desert soft natural embankment limit
@@ -9535,13 +10077,19 @@
             player.pos.z += post.right.z * push;
             player.speed *= 0.88;
             player.latVel *= 0.25;
-            sound.beep(110, 0.07);
+            impact();
+          sound.beep(110, 0.07);
           }
         } else if (!hasOuterBarrier) {
           const cliffLimit = wF > 0.45 ? 11.2 : 7.8;
           if (post.lat > cliffLimit) {
             // Over the cliff edge!
             player.falling = true;
+            if (profile.vibration) navigator.vibrate?.(65);
+            if (career) {
+              lives--;
+              updateLives();
+            }
             player.fallTimer = 0;
             player.vy = -2.0;
             sound.beep(180, 0.25);
@@ -9650,7 +10198,7 @@
         }
 
         // Kick up dust/gravel or rain water spray behind rear tires
-        if (Math.abs(player.speed) > 9 && (isStorm || offRoad || keys.drift || useNitro || Math.random() < 0.35)) {
+        if (Math.abs(player.speed) > 9 && (isStorm || offRoad || drifting || useNitro || Math.random() < 0.35)) {
           for (const sx of vSpec.bike ? [0] : [-0.9, 0.9]) {
             const pDust = new THREE.Vector3(
               player.pos.x + rx * sx - fx * 1.6,
@@ -9660,7 +10208,7 @@
             spawnDust(
               pDust,
               new THREE.Vector3((Math.random() - 0.5) * 1.6, (isStorm ? 1.3 : 1.0) + Math.random() * 1.3, (Math.random() - 0.5) * 1.6),
-              offRoad || keys.drift || isStorm ? 1.35 : 0.85
+              offRoad || drifting || isStorm ? 1.35 : 0.85
             );
           }
         }
@@ -9742,18 +10290,42 @@
         return rank;
       }
 
-      function finishRace() {
+      function finishRace(failed = false) {
+        startTip.hidden = true;
         state.phase = 'finished';
+        completed = !failed;
+        syncMusic();
+        clearControls();
+        setRaceDrawerOpen(false);
         const pos = computeRacePosition();
-        document.getElementById('finish-title').textContent =
-          pos === 1 ? '🥇 1 место в ущелье!' : `${pos} место на финише`;
-        document.getElementById('finish-sub').textContent =
-          pos === 1
-            ? 'Вы покорили горный серпантин быстрее всех соперников!'
-            : 'Отличный горный заезд. Попробуйте реванш и срезайте у самого обрыва!';
+        const stars = pos === 1 ? 3 : pos <= 3 ? 2 : 1;
+        const before = starTotal();
+        const best = profile.records[activeLocId];
+        const newRecord = !failed && (!best || player.finishTime < best);
+        if (newRecord) profile.records[activeLocId] = player.finishTime;
+        if (sound.ctx) sound.ctx.suspend().catch(() => {});
+        if (career && !failed) {
+          profile.stars[activeLocId] = Math.max(profile.stars[activeLocId] || 0, stars);
+        }
+        if (career && !failed && nextTrack()) profile.careerTrack = nextTrack();
+        saveProfile();
+        const awards = [];
+        if (newRecord) awards.push('Рекорд трассы');
+        for (const [id,cost] of Object.entries(unlockCost)) {
+          if (before < cost && starTotal() >= cost) awards.push('Открыт ' + VEHICLE_LABELS[id]);
+        }
+        if (career && !nextTrack() && !failed) awards.push('Карьера пройдена!');
+        document.getElementById('finish-eyebrow').textContent = activeLoc.btnLabel;
+        document.getElementById('finish-title').textContent = failed ? 'Жизни закончились'
+          : pos + ' место' + (career ? '  ' + '★'.repeat(stars) + '☆'.repeat(3-stars) : '');
+        document.getElementById('finish-sub').textContent = failed ? 'Попробуй ещё раз с тремя жизнями.'
+          : awards.join(' · ') || (career ? 'Всего звёзд: ' + starTotal() + ' / 30' : 'Заезд завершён');
+        nextTrackButton.hidden = failed;
+        nextTrackButton.textContent = nextTrack() ? 'Следующая трасса' : 'Выбрать трассу';
+        refreshLauncher();
         document.getElementById('fin-time').textContent = formatTime(player.finishTime);
         document.getElementById('fin-best').textContent =
-          Number.isFinite(state.bestLap) ? formatTime(state.bestLap) : formatTime(player.finishTime / TOTAL_LAPS);
+          Number.isFinite(state.bestLap) ? formatTime(state.bestLap) : '—';
         document.getElementById('fin-maxspeed').textContent = `${Math.round(state.maxSpeedKmh)} км/ч`;
         document.getElementById('fin-score').textContent = state.adrenalineScore.toLocaleString('ru-RU');
         finishModal.hidden = false;
@@ -9762,7 +10334,30 @@
       // ---------- Camera Update ----------
       const camPosSmooth = new THREE.Vector3();
       const camTargetSmooth = new THREE.Vector3();
+      const previousCamAnchor = new THREE.Vector3();
+      const camTravel = new THREE.Vector3();
       let camInitialized = false;
+
+      function tickOrbitReturn(now) {
+        if (!orbit.active || orbit.pointer !== null || state.phase !== 'racing' || player.falling) {
+          orbit.gasSince = null;
+          return;
+        }
+        if (!orbit.recenter) {
+          if (throttleInput() <= 0) {
+            orbit.gasSince = null;
+            return;
+          }
+          orbit.gasSince ??= now;
+          if (now - orbit.gasSince < 2000) return;
+          orbit.recenter = {at: now, yaw: orbit.azimuth, pitch: orbit.elevation};
+        }
+        const t = Math.min(1, (now - orbit.recenter.at) / 650);
+        const ease = t * t * (3 - 2 * t);
+        orbit.azimuth = orbit.recenter.yaw * (1 - ease);
+        orbit.elevation = orbit.recenter.pitch + (0.26 - orbit.recenter.pitch) * ease;
+        if (t >= 1) resetOrbit();
+      }
 
       function updateCamera(dt, elapsed) {
         orbitCanvas.classList.toggle('orbit-ready', state.phase === 'racing' && !player.falling);
@@ -9840,6 +10435,20 @@
           targetFov = 58 + Math.min(11, Math.abs(player.speed) * 0.16) + (player.nitroActive ? 5 : 0);
         }
 
+        // Follow horizontal translation immediately in chase view. Only the
+        // offset and aim lag, so speed changes don't make the car pulse in frame.
+        camTravel.subVectors(player.pos, previousCamAnchor);
+        previousCamAnchor.copy(player.pos);
+        const chase = !player.falling && !orbit.active && state.camMode === 0;
+        if (camInitialized && chase) {
+          camTravel.y = 0;
+          if (camTravel.lengthSq() > 400) {
+            camInitialized = false;
+          } else {
+            camPosSmooth.add(camTravel);
+            camTargetSmooth.add(camTravel);
+          }
+        }
         if (!camInitialized) {
           camPosSmooth.copy(desiredPos);
           camTargetSmooth.copy(desiredTarget);
@@ -9848,8 +10457,8 @@
           camPosSmooth.copy(desiredPos);
           camTargetSmooth.lerp(desiredTarget, Math.min(1, dt * 16));
         } else {
-          camPosSmooth.lerp(desiredPos, Math.min(1, dt * 7.5));
-          camTargetSmooth.lerp(desiredTarget, Math.min(1, dt * 9.5));
+          camPosSmooth.lerp(desiredPos, 1 - Math.exp(-8 * dt));
+          camTargetSmooth.lerp(desiredTarget, 1 - Math.exp(-10 * dt));
         }
 
         camera.position.copy(camPosSmooth);
@@ -9961,6 +10570,7 @@
 
       function updateEnvironmentAndEffects(dt, elapsed) {
         waterUniforms.uTime.value = elapsed;
+        if(surfaceWater) surfaceWater.uniforms.uStorm.value=state.weather==='storm'?1:0;
         skyUniforms.uTime.value = elapsed;
         starUniforms.uTime.value = elapsed;
         fireflyUniforms.uTime.value = elapsed;
@@ -10000,6 +10610,7 @@
             dummyObj.updateMatrix();
             mistMesh.setMatrixAt(i, dummyObj.matrix);
           }
+          mistMesh.frustumCulled=false;
           mistMesh.instanceMatrix.needsUpdate = true;
         }
 
@@ -10117,12 +10728,192 @@
         dustMesh.instanceMatrix.needsUpdate = true;
       }
 
+      const prefs = document.querySelector('#launcher-options .launcher-fields');
+      prefs.insertAdjacentHTML('beforeend', `
+        <label>Управление<select id="steering">
+          <option value="buttons">Стрелки</option><option value="slider">Ползунок</option>
+          <option value="tilt">Наклон</option></select></label>
+        <label>Громкость<input id="volume" type="range" min="0" max="100"></label>
+        <label class="pref"><input id="audio" type="checkbox">Эффекты</label>
+        <label id="track-row">Саундтрек<select id="soundtrack">
+          <option value="0">По очереди</option><option value="1">За горизонтом</option>
+          <option value="2">Форсаж</option><option value="3">Полночь</option>
+          <option value="4">Побережье</option></select></label>
+        <label class="pref" id="music-row"><input id="music" type="checkbox">Музыка</label>
+        <label class="pref"><input id="autoGas" type="checkbox">Автогаз</label>
+        <label class="pref"><input id="vibration" type="checkbox">Вибрация</label>
+        <label class="pref"><input id="autoQuality" type="checkbox">Автографика</label>`);
+      prefs.insertAdjacentHTML('afterend', '<p class="drive-help">Газ ↑ нитро, ↖ дрифт. Верни палец вниз для обычного разгона. Тормоз отменяет ускорение.</p>');
+      const el = id => document.getElementById(id);
+      function syncPrefs() {
+        el('steering').value = state.mobileCtrlMode;
+        el('volume').value = profile.volume;
+        el('soundtrack').value = String(profile.soundtrack);
+        el('autoGas').checked = state.autoGas;
+        for (const id of ['audio','music','vibration','autoQuality']) el(id).checked = profile[id];
+      }
+      function autoQuality() {
+        const cores = navigator.hardwareConcurrency || 4;
+        const memory = navigator.deviceMemory || 4;
+        if (cores < 4 || memory < 3) return 'simple';
+        return 'medium';
+      }
+      prefs.addEventListener('change', event => {
+        const input = event.target;
+        switch (input.id) {
+          case 'steering': setMobileCtrlMode(input.value); break;
+          case 'autoGas': setAutoGas(input.checked); break;
+          case 'vibration': profile.vibration = input.checked; break;
+          case 'autoQuality':
+            profile.autoQuality = input.checked;
+            if (input.checked) setGraphicsMode(autoQuality());
+            break;
+          case 'soundtrack': profile.soundtrack = Number(input.value); break;
+          case 'music': profile.music = input.checked; break;
+          case 'audio':
+          case 'volume':
+            profile.audio = el('audio').checked;
+            profile.volume = Number(el('volume').value);
+            sound.setEnabled(profile.audio);
+            break;
+        }
+        syncPrefs();
+        saveProfile();
+      });
+      const playlist=['horizon','sprint','midnight','coast'];
+      const playerAudio=new Audio();
+      playerAudio.preload='none';
+      let selected=-1, songIndex=0, wantsMusic=false;
+      function chooseSong(index) {
+        songIndex=index;
+        playerAudio.src='./audio/'+playlist[index]+'.m4a';
+      }
+      playerAudio.onended=()=>{
+        if (selected===0) chooseSong((songIndex+1)%playlist.length);
+        if (wantsMusic) playerAudio.play().catch(()=>{});
+      };
+      function playSoundtrack(play, volume, song) {
+        wantsMusic=play && volume>0;
+        if(!wantsMusic) { playerAudio.pause(); return; }
+        if(selected!==song) {
+          selected=song;
+          chooseSong(Math.max(0,song-1));
+          playerAudio.loop=song!==0;
+        }
+        playerAudio.volume=Math.max(0,Math.min(1,volume/400));
+        if(playerAudio.paused) playerAudio.play().catch(()=>{});
+      }
+      el('quick-music').hidden=false;
+      el('desktop-music').onclick=()=>el('quick-music').click();
+      el('quick-music').onclick = el('pause-music').onclick = () => {
+        profile.music = !profile.music;
+        syncMusic();
+        syncPause();
+        saveProfile();
+      };
+      function syncMusic() {
+        const toggle = document.getElementById('quick-music');
+        toggle.setAttribute('aria-pressed', String(profile.music));
+        toggle.classList.toggle('active', profile.music);
+        document.getElementById('desktop-music').textContent=profile.music?'♫ Музыка вкл.':'♫ Музыка выкл.';
+        toggle.title = profile.music ? 'Выключить музыку' : 'Включить музыку';
+        const running = state.phase === 'racing' || state.phase === 'countdown';
+        playSoundtrack(!!(profile.music && running && !paused && !background), profile.volume, profile.soundtrack);
+      }
+      function syncPause() {
+        el('pause-music').textContent = profile.music ? 'Музыка включена' : 'Музыка выключена';
+        el('pause-steer').textContent = MOBILE_CTRL_LABELS[state.mobileCtrlMode];
+        el('pause-auto').textContent = state.autoGas ? 'Автогаз включён' : 'Автогаз выключен';
+        el('pause-sound').textContent = profile.audio ? 'Эффекты вкл.' : 'Эффекты выкл.';
+        el('pause-graphics').textContent = GFX_LABELS[state.gfxQuality];
+        el('return-road').disabled = player.falling || state.phase !== 'racing';
+      }
+      function syncAudio() {
+        syncMusic();
+        if (!sound.ctx) return;
+        if (paused || background || !profile.audio || state.phase === 'menu' || state.phase === 'finished') sound.ctx.suspend().catch(() => {});
+        else sound.ctx.resume().catch(() => {});
+      }
+      function setPaused(value) {
+        if (state.phase !== 'racing' && state.phase !== 'countdown') return;
+        clearControls();
+        stopOrbitPointer();
+        setRaceDrawerOpen(false);
+        paused = value;
+        if (paused) startTip.hidden = true;
+        pausePanel.hidden = !paused;
+        syncPause();
+        syncAudio();
+        saveProfile();
+      }
+      el('pause-game').onclick = () => setPaused(true);
+      el('resume-game').onclick = () => setPaused(false);
+      el('pause-retry').onclick = () => resetRace(true);
+      el('pause-menu').onclick = openRaceMenu;
+      el('return-road').onclick = () => {
+        if (!player.falling && state.phase === 'racing') recoverPlayerToRoad(true);
+        setPaused(false);
+      };
+      for (const [id,button] of [['steer',btnCtrlMode],['auto',btnAutoGas],['sound',btnAudio],['graphics',btnGfx]]) {
+        el('pause-' + id).onclick = () => {
+          button.click();
+          syncAudio();
+          syncPause();
+        };
+      }
+      window.pauseRace = value => {
+        background = value;
+        if (value) {
+          setPaused(true);
+          saveProfile();
+        }
+        syncAudio();
+      };
+      document.addEventListener('visibilitychange', () => window.pauseRace(document.hidden));
+      window.gameBack = () => {
+        const sheet = document.querySelector('dialog[open]');
+        if (sheet) sheet.close();
+        else if (state.phase === 'finished') leaveResults(openRaceMenu);
+        else if (state.phase === 'menu') return false;
+        else setPaused(!paused);
+        return true;
+      };
+      document.addEventListener('click', event => {
+        if (event.target.closest('button')) {
+          syncPrefs();
+          saveProfile();
+        }
+      });
+      function restoreProfile() {
+        const requestedMode = profile.mode || 'career';
+        career = requestedMode === 'career';
+        state.mode = requestedMode === 'cruise' ? 'cruise' : 'race';
+        state.gridSize = career ? 4 : profile.gridSize || 4;
+        state.camMode = profile.camMode || 0;
+        state.playerColor = profile.playerColor || state.playerColor;
+        state.direction = profile.direction === -1 ? -1 : 1;
+        const target = career ? profile.careerTrack : profile.location;
+        const weather = profile.weather || 'day';
+        setGraphicsMode(profile.autoQuality ? autoQuality() : profile.gfxQuality);
+        setDifficulty(profile.difficulty || 'medium');
+        setMobileCtrlMode(profile.mobileCtrlMode || 'buttons');
+        setAutoGas(!!profile.autoGas);
+        if (profile.vehicleType && vehicleOpen(profile.vehicleType)) setPlayerVehicle(profile.vehicleType);
+        if (target && target !== activeLocId && trackOpen(target)) setLocation(target);
+        applyWeather(weather);
+        document.querySelectorAll('[data-mode]').forEach(b => b.classList.toggle('selected', b.dataset.mode === requestedMode));
+        document.querySelectorAll('[data-color]').forEach(b => b.classList.toggle('selected', b.dataset.color === state.playerColor));
+        setDirection(state.direction);
+        syncCameraButtons();
+        syncPrefs();
+        refreshLauncher();
+      }
+
       // Initialize world state
       try {
-        setGraphicsMode('ultra', false);
-        applyWeather('day');
-        setLights(false);
-        resetRace(false);
+        restoreProfile();
+        restoring = false;
+        saveProfile();
       } catch (err) {
         console.error('Ошибка инициализации гонки:', err);
         showNotice(
@@ -10148,8 +10939,28 @@
       let lastTs = performance.now();
       let elapsed = 0;
 
+      let lastPhoneHudAt = -Infinity;
+
+      function watchFrameTime(ms) {
+        if (!phoneRenderer || !state.ultraGfx || state.phase !== 'racing' || skipBloom) return;
+        if (ms > 35) slowFrames++;
+        if (++budgetFrames < 50) return;
+        if (slowFrames >= 15) {
+          // Shed expensive effects once per race without touching saved settings.
+          skipBloom=true;
+          lastTreeCenter.set(Infinity,Infinity,Infinity);
+          renderer.setPixelRatio(Math.min(1,renderer.getPixelRatio()));
+        }
+        budgetFrames=slowFrames=0;
+      }
+      const shadowAnchor = new THREE.Vector3(Infinity,Infinity,Infinity);
       function animate(now) {
         rafId = requestAnimationFrame(animate);
+        if (paused || background) {
+          lastTs = now;
+          return;
+        }
+        watchFrameTime(now-lastTs);
         const dt = Math.min(0.05, Math.max(0.001, (now - lastTs) / 1000));
         lastTs = now;
         elapsed += dt;
@@ -10173,7 +10984,7 @@
         } else if (state.phase === 'racing') {
           state.raceTime += dt;
           stepPlayer(dt);
-          if (state.mode === 'race') stepRivals(dt);
+          if (state.phase === 'racing' && state.mode === 'race') stepRivals(dt);
         }
 
         // Spatial waterfall distance for Web Audio
@@ -10181,7 +10992,7 @@
         for (const ws of waterfallSources) {
           minWfDist = Math.min(minWfDist, tmpVec.copy(player.pos).distanceTo(ws));
         }
-        const throttleVal = (keys.gas ? 1 : 0) - (keys.brake ? 1 : 0);
+        const throttleVal = throttleInput();
         sound.update(
           Math.abs(player.speed) * 3.6,
           state.phase === 'racing' ? throttleVal : 0,
@@ -10191,15 +11002,35 @@
           state.weather === 'storm'
         );
 
+        if (player.mesh.mobileContactShadow) player.mesh.mobileContactShadow.visible = !player.falling;
         updateEnvironmentAndEffects(dt, elapsed);
+        tickOrbitReturn(now);
         updateCamera(dt, elapsed);
+        updateTreeDetail();
         if (state.ultraGfx && bloomPass && (state.weather === 'night' || state.weather === 'storm')) {
           updateForwardHeadHalo(player);
           for (const rival of rivals) if (rival.mesh.root.visible) updateForwardHeadHalo(rival);
         }
-        updateHUD(dt);
-        drawMinimap();
-        if (state.ultraGfx && composer) {
+        if (!phoneRenderer || now - lastPhoneHudAt >= 50) {
+          updateHUD(phoneRenderer ? Math.min(.1,(now-lastPhoneHudAt)/1000) : dt);
+          lastPhoneHudAt=now;
+        }
+        if (!phoneRenderer && now - lastPhoneMinimapAt >= 45) {
+          drawMinimap();
+          lastPhoneMinimapAt = now;
+        }
+        // Keep scene and steering full-rate, but reuse the last shadow map
+        // between updates. Position the light before refreshing its map.
+        if (phoneRenderer && sunLight.castShadow) {
+          // Only static geometry casts mobile shadows. Reuse the world-space
+          // map until the vehicle has moved, even on high-refresh displays.
+          if (lastPhoneShadowAt === -Infinity || shadowAnchor.distanceToSquared(player.pos) >= 25) {
+            shadowAnchor.copy(player.pos);
+            renderer.shadowMap.needsUpdate = true;
+            lastPhoneShadowAt = now;
+          }
+        }
+        if (!skipBloom && state.ultraGfx && composer && (!phoneRenderer || state.weather === 'night' || state.weather === 'storm' || activeLocId === 'neon')) {
           composer.render();
         } else {
           renderer.render(scene, camera);
@@ -10216,6 +11047,11 @@
             location: activeLocId,
             locations: LOCATION_ORDER,
             phase: state.phase,
+            paused, career, lives,
+            stars: starTotal(),
+            drifting: touch.drift || keys.drift,
+            gas: throttleInput(),
+            nitroActive: player.nitroActive,
             mode: state.mode,
             difficulty: state.difficulty,
             direction: state.direction,
@@ -10270,6 +11106,7 @@
           setAutoGas(on, false);
         },
         startCruise() {
+          career = false;
           state.mode = 'cruise';
           resetRace(true);
         },
@@ -10279,6 +11116,8 @@
         cancelAnimationFrame(rafId);
         resizeObserver.disconnect();
         if (typeof unsubTheme === 'function') unsubTheme();
+        window.removeEventListener('blur', clearControls);
+
         window.removeEventListener('keydown', onKeyDown);
         window.removeEventListener('keyup', onKeyUp);
         window.removeEventListener('deviceorientation', onDeviceOrientation);
