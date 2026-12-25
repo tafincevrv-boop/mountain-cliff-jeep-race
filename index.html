@@ -877,6 +877,7 @@
     </div>
   </div>
 
+  <script src="./race-engine.js"></script>
   <script type="module">
     const stageEl = document.getElementById('stage');
     const noticeEl = document.getElementById('overlay-notice');
@@ -968,15 +969,9 @@
         cleanupCurrent = null;
       }
 
-      let THREE;
-      try {
-        THREE = await import('./three.module.min.js');
-      } catch (err) {
-        showNotice(
-          'Не удалось загрузить 3D-графику',
-          `Проверьте доступ к сети для загрузки Three.js (${err?.message || err}).`,
-          true
-        );
+      const {THREE, postMods} = window.RaceEngine || {};
+      if (!THREE) {
+        showNotice('Не удалось загрузить 3D-графику', 'Обновите страницу. При запуске с диска проверьте наличие файла race-engine.js.', true);
         return;
       }
 
